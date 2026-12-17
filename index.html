@@ -5,9 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090909">
-
-  <title>Wheelzen Pro | Automotive Intelligence</title>
-  <meta name="description" content="Explore automotive specifications, vehicle information and official manufacturer sources with Wheelzen Pro.">
+  <title>Wheelzen Pro | Drive the Future</title>
+  <meta name="description" content="Explore cars, specifications and automotive information from Wheelzen Pro.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,18 +18,12 @@
       --gold-light: #f3d58b;
       --black: #090909;
       --panel: #141414;
-      --panel2: #1c1c1c;
       --white: #f7f7f7;
       --muted: #aaa;
       --border: rgba(255,255,255,.11);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
@@ -41,21 +34,17 @@
     }
 
     a { color: inherit; text-decoration: none; }
-
     button, input, select { font: inherit; }
 
-    .container {
-      width: min(1160px, 92%);
-      margin: auto;
-    }
+    .container { width: min(1160px, 92%); margin: auto; }
 
     header {
       position: sticky;
       top: 0;
       z-index: 100;
       background: rgba(9,9,9,.96);
-      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
     }
 
     .navbar {
@@ -85,17 +74,18 @@
 
     .nav-links a:hover { color: var(--gold); }
 
-    .nav-cta {
+    .nav-cta, .btn {
+      display: inline-block;
       background: var(--gold);
       color: #111;
-      padding: 10px 16px;
+      padding: 12px 19px;
       border-radius: 4px;
       font-weight: 800;
       font-size: 12px;
     }
 
     .hero {
-      min-height: 480px;
+      min-height: 470px;
       display: flex;
       align-items: center;
       background:
@@ -115,15 +105,12 @@
       margin-bottom: 15px;
     }
 
-    h1, h2, h3 {
-      font-family: Montserrat, sans-serif;
-    }
+    h1, h2, h3 { font-family: Montserrat, sans-serif; }
 
     .hero h1 {
       font-size: clamp(42px,7vw,76px);
       line-height: 1.08;
       letter-spacing: -3px;
-      max-width: 750px;
     }
 
     .hero h1 span { color: var(--gold); }
@@ -133,16 +120,6 @@
       max-width: 570px;
       margin: 22px 0 28px;
       font-size: 15px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 22px;
-      border-radius: 4px;
-      background: var(--gold);
-      color: #111;
-      font-weight: 800;
-      font-size: 12px;
     }
 
     .stats {
@@ -176,7 +153,6 @@
     section { padding: 75px 0; }
 
     .section-heading { margin-bottom: 28px; }
-
     .section-heading h2 { font-size: 34px; }
 
     .section-heading p {
@@ -223,8 +199,7 @@
       cursor: pointer;
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
+    .filter-btn.active, .filter-btn:hover {
       background: var(--gold);
       border-color: var(--gold);
       color: #111;
@@ -286,10 +261,7 @@
       text-transform: uppercase;
     }
 
-    .car-info h3 {
-      font-size: 17px;
-      margin: 7px 0;
-    }
+    .car-info h3 { font-size: 17px; margin: 7px 0; }
 
     .car-info > p {
       color: var(--muted);
@@ -323,12 +295,7 @@
     }
 
     .spec-row span:first-child { color: var(--muted); }
-
-    .spec-row span:last-child {
-      text-align: right;
-      color: #eee;
-      font-weight: 600;
-    }
+    .spec-row span:last-child { text-align: right; font-weight: 600; }
 
     .price-status {
       background: #202020;
@@ -369,6 +336,22 @@
       margin-top: 3px;
     }
 
+    .details-link {
+      display: block;
+      text-align: center;
+      background: var(--gold);
+      color: #111;
+      padding: 12px;
+      border-radius: 4px;
+      margin-top: 17px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      transition: .2s;
+    }
+
+    .details-link:hover { background: var(--gold-light); }
+
     .empty {
       color: var(--muted);
       text-align: center;
@@ -391,10 +374,7 @@
       gap: 15px;
     }
 
-    .compare-selects label {
-      color: var(--muted);
-      font-size: 12px;
-    }
+    .compare-selects label { color: var(--muted); font-size: 12px; }
 
     .compare-selects select {
       width: 100%;
@@ -417,10 +397,7 @@
       cursor: pointer;
     }
 
-    .compare-result {
-      margin-top: 20px;
-      overflow-x: auto;
-    }
+    .compare-result { margin-top: 20px; overflow-x: auto; }
 
     .compare-result table {
       width: 100%;
@@ -428,8 +405,7 @@
       min-width: 450px;
     }
 
-    .compare-result td,
-    .compare-result th {
+    .compare-result td, .compare-result th {
       padding: 12px;
       text-align: left;
       border-bottom: 1px solid var(--border);
@@ -519,14 +495,12 @@
 <header>
   <div class="container navbar">
     <a href="#" class="logo">WHEELZEN<span> PRO</span></a>
-
     <nav class="nav-links">
       <a href="#home">Home</a>
       <a href="#cars">Cars</a>
       <a href="#compare">Compare</a>
       <a href="#about">About</a>
     </nav>
-
     <a class="nav-cta" href="#cars">EXPLORE CARS</a>
   </div>
 </header>
@@ -565,7 +539,7 @@
       <div class="section-heading">
         <div class="eyebrow">Vehicle database</div>
         <h2>EXPLORE CARS</h2>
-        <p>Explore vehicle profiles and open their original information sources.</p>
+        <p>Explore vehicle profiles and open their full details.</p>
       </div>
 
       <div class="search-panel">
@@ -588,8 +562,7 @@
       <div class="disclaimer">
         <strong>Data note:</strong> Specifications can differ by model year,
         country and variant. Always check the linked official source before
-        making a purchase decision. A source link does not mean every field
-        has been independently verified.
+        making a purchase decision.
       </div>
     </div>
   </section>
@@ -614,9 +587,7 @@
           </div>
         </div>
 
-        <button class="compare-button" id="compareButton">
-          COMPARE NOW
-        </button>
+        <button class="compare-button" id="compareButton">COMPARE NOW</button>
 
         <div class="compare-result" id="compareResult">
           <p style="color:#aaa;font-size:12px;margin-top:15px;">
@@ -762,7 +733,7 @@
           </ul>
 
           <a class="source-link"
-             href="${escapeHTML(car.source || car.officialWebsite)}"
+             href="${escapeHTML(car.source || car.officialWebsite || "#")}"
              target="_blank"
              rel="noopener noreferrer">
             VIEW OFFICIAL SOURCE ↗
@@ -772,6 +743,11 @@
             ${escapeHTML(car.sourceName || "Manufacturer source")}
             · ${escapeHTML(car.sourceType || "Source")}
           </span>
+
+          <a class="details-link"
+             href="car.html?id=${encodeURIComponent(car.id)}">
+            VIEW FULL DETAILS →
+          </a>
         </div>
       </article>
     `).join("");
@@ -851,8 +827,8 @@
         <tbody>${rows}</tbody>
       </table>
       <p style="color:#888;font-size:10px;margin-top:12px;">
-        Missing values are shown as Not available. Vehicles may
-        have different market specifications and model years.
+        Missing values are shown as Not available. Specifications
+        may differ by market, model year and variant.
       </p>
     `;
   }
