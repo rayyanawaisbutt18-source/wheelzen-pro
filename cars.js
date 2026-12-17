@@ -1,5 +1,5 @@
 
-const cars = [
+const wheelzenCars = [
   {
     id: 1,
     name: "MG HS Super Hybrid",
@@ -252,12 +252,5 @@ const cars = [
   }
 ];
 
-// Make the database available to the Wheelzen Pro website.
-if (typeof window !== "undefined") {
-  window.WHEELZEN_CARS = cars;
-}
-
-// Support JavaScript module environments too.
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = cars;
-}
+// Make vehicle data available to index.html and car.html.
+window.WHEELZEN_CARS = wheelzenCars;
