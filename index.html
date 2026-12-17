@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Wheelzen Pro | Drive the Future</title>
-
-  <meta name="description" content="Explore cars, automotive news, reviews, technology and comparisons with Wheelzen Pro.">
   <meta name="theme-color" content="#090909">
+
+  <title>Wheelzen Pro | Automotive Intelligence</title>
+  <meta name="description" content="Explore automotive specifications, vehicle information and official manufacturer sources with Wheelzen Pro.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,10 +19,10 @@
       --gold-light: #f3d58b;
       --black: #090909;
       --panel: #141414;
-      --panel-light: #1c1c1c;
+      --panel2: #1c1c1c;
       --white: #f7f7f7;
-      --muted: #a4a4a4;
-      --border: rgba(255,255,255,.10);
+      --muted: #aaa;
+      --border: rgba(255,255,255,.11);
     }
 
     * {
@@ -32,48 +31,35 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--black);
       color: var(--white);
-      font-family: 'Inter', sans-serif;
+      font-family: Inter, sans-serif;
       line-height: 1.6;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    button, input, select {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
+    button, input, select { font: inherit; }
 
     .container {
       width: min(1160px, 92%);
       margin: auto;
     }
 
-    /* NAVIGATION */
-
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(9,9,9,.94);
-      backdrop-filter: blur(14px);
+      background: rgba(9,9,9,.96);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .navbar {
-      min-height: 76px;
+      min-height: 74px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -81,353 +67,322 @@
     }
 
     .logo {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 23px;
+      font-family: Montserrat, sans-serif;
       font-weight: 900;
+      font-size: 22px;
       letter-spacing: -1px;
     }
 
-    .logo span {
-      color: var(--gold);
-    }
+    .logo span { color: var(--gold); }
 
     .nav-links {
       display: flex;
-      align-items: center;
-      gap: 27px;
-      color: #d0d0d0;
+      gap: 25px;
       font-size: 13px;
+      color: #ddd;
       font-weight: 600;
     }
 
-    .nav-links a:hover {
-      color: var(--gold);
-    }
+    .nav-links a:hover { color: var(--gold); }
 
-    .nav-button {
+    .nav-cta {
       background: var(--gold);
       color: #111;
-      padding: 11px 18px;
-      border-radius: 5px;
+      padding: 10px 16px;
+      border-radius: 4px;
       font-weight: 800;
       font-size: 12px;
     }
 
-    /* HERO */
-
     .hero {
-      min-height: 570px;
+      min-height: 480px;
       display: flex;
       align-items: center;
       background:
-        radial-gradient(ellipse at 80% 50%, rgba(214,173,85,.17), transparent 40%),
-        linear-gradient(120deg, #090909 35%, #17140e 100%);
+        radial-gradient(ellipse at 80% 50%, rgba(214,173,85,.18), transparent 45%),
+        linear-gradient(120deg,#090909,#1a160e);
       border-bottom: 1px solid var(--border);
-      overflow: hidden;
     }
 
-    .hero-content {
-      max-width: 760px;
-      padding: 85px 0;
-    }
+    .hero-content { padding: 80px 0; }
 
     .eyebrow {
       color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 4px;
       font-size: 11px;
+      letter-spacing: 4px;
       font-weight: 800;
-      margin-bottom: 20px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    h1, h2, h3 {
+      font-family: Montserrat, sans-serif;
     }
 
     .hero h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(42px, 7vw, 76px);
+      font-size: clamp(42px,7vw,76px);
       line-height: 1.08;
-      font-weight: 900;
       letter-spacing: -3px;
-      margin-bottom: 23px;
+      max-width: 750px;
     }
 
-    .hero h1 span {
-      color: var(--gold);
-    }
+    .hero h1 span { color: var(--gold); }
 
     .hero p {
-      max-width: 550px;
-      color: #bdbdbd;
-      font-size: 16px;
-      margin-bottom: 30px;
+      color: #bbb;
+      max-width: 570px;
+      margin: 22px 0 28px;
+      font-size: 15px;
     }
 
-    .hero-actions {
-      display: flex;
-      gap: 13px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary, .btn-secondary {
-      padding: 14px 23px;
-      border-radius: 5px;
-      font-weight: 800;
-      font-size: 13px;
+    .btn {
       display: inline-block;
-    }
-
-    .btn-primary {
+      padding: 13px 22px;
+      border-radius: 4px;
       background: var(--gold);
       color: #111;
+      font-weight: 800;
+      font-size: 12px;
     }
-
-    .btn-primary:hover {
-      background: var(--gold-light);
-    }
-
-    .btn-secondary {
-      border: 1px solid #777;
-      color: white;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    /* STATS */
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3,1fr);
       border-bottom: 1px solid var(--border);
     }
 
     .stat {
       text-align: center;
-      padding: 27px 10px;
+      padding: 25px 10px;
       border-right: 1px solid var(--border);
     }
 
-    .stat:last-child {
-      border-right: 0;
-    }
+    .stat:last-child { border: 0; }
 
     .stat strong {
       display: block;
       color: var(--gold);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 23px;
+      font-family: Montserrat, sans-serif;
+      font-size: 20px;
     }
 
     .stat span {
-      font-size: 11px;
       color: var(--muted);
-      text-transform: uppercase;
+      font-size: 10px;
       letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
 
-    /* SECTIONS */
+    section { padding: 75px 0; }
 
-    section.content-section {
-      padding: 85px 0;
-    }
+    .section-heading { margin-bottom: 28px; }
 
-    .section-heading {
-      margin-bottom: 32px;
-    }
-
-    .section-heading .eyebrow {
-      margin-bottom: 8px;
-    }
-
-    .section-heading h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(27px, 4vw, 38px);
-      font-weight: 800;
-    }
+    .section-heading h2 { font-size: 34px; }
 
     .section-heading p {
       color: var(--muted);
-      font-size: 14px;
-      margin-top: 9px;
+      font-size: 13px;
+      margin-top: 7px;
     }
-
-    /* SEARCH */
 
     .search-panel {
       background: var(--panel);
+      padding: 18px;
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 20px;
-      margin-bottom: 24px;
+      border-radius: 8px;
+      margin-bottom: 25px;
     }
 
     .search-panel input {
       width: 100%;
-      padding: 15px;
-      border: 1px solid #333;
-      background: #0d0d0d;
-      color: white;
+      padding: 14px;
+      border: 1px solid #383838;
       border-radius: 5px;
+      background: #090909;
+      color: white;
       outline: none;
     }
 
-    .search-panel input:focus {
-      border-color: var(--gold);
-    }
+    .search-panel input:focus { border-color: var(--gold); }
 
     .filters {
       display: flex;
-      gap: 9px;
       flex-wrap: wrap;
-      margin-top: 16px;
+      gap: 9px;
+      margin-top: 15px;
     }
 
     .filter-btn {
-      border: 1px solid #393939;
+      padding: 8px 14px;
       background: transparent;
       color: #ccc;
-      border-radius: 30px;
-      padding: 8px 15px;
-      font-size: 12px;
+      border: 1px solid #444;
+      border-radius: 25px;
+      font-size: 11px;
       font-weight: 700;
+      cursor: pointer;
     }
 
     .filter-btn.active,
     .filter-btn:hover {
-      color: #111;
       background: var(--gold);
       border-color: var(--gold);
+      color: #111;
     }
-
-    /* CAR GRID */
 
     .car-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3,1fr);
       gap: 20px;
     }
 
     .car-card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 8px;
       overflow: hidden;
-      transition: transform .2s, border-color .2s;
+      transition: .2s;
     }
 
     .car-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--gold);
     }
 
     .car-visual {
-      height: 175px;
-      background:
-        radial-gradient(ellipse at 50% 90%, rgba(214,173,85,.22), transparent 55%),
-        linear-gradient(135deg, #242424, #101010);
+      height: 150px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      overflow: hidden;
+      background:
+        radial-gradient(ellipse at center,rgba(214,173,85,.20),transparent 65%),
+        linear-gradient(135deg,#252525,#101010);
     }
 
-    .car-visual::before {
-      content: "";
-      position: absolute;
-      width: 210px;
-      height: 80px;
-      border: 1px solid rgba(214,173,85,.18);
-      border-radius: 50%;
-      transform: rotate(-15deg);
-    }
-
-    .car-symbol {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 37px;
+    .car-visual strong {
+      font-family: Montserrat,sans-serif;
       color: var(--gold);
+      font-size: 34px;
       letter-spacing: -2px;
-      z-index: 1;
     }
 
-    .car-number {
+    .car-visual span {
       position: absolute;
-      top: 13px;
+      top: 12px;
       left: 14px;
-      color: #ddd;
-      font-size: 10px;
+      color: #bbb;
+      font-size: 9px;
       letter-spacing: 2px;
     }
 
-    .car-info {
-      padding: 20px;
-    }
+    .car-info { padding: 19px; }
 
-    .car-category {
+    .category {
       color: var(--gold);
       font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
       font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
     .car-info h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       margin: 7px 0;
     }
 
-    .car-info p {
+    .car-info > p {
       color: var(--muted);
       font-size: 12px;
-      min-height: 42px;
+      min-height: 40px;
     }
 
-    .car-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin: 15px 0;
-    }
-
-    .car-tags span {
-      background: #252525;
-      color: #ccc;
-      padding: 5px 9px;
-      border-radius: 4px;
+    .market {
+      display: inline-block;
+      background: #282318;
+      color: var(--gold-light);
+      border: 1px solid rgba(214,173,85,.25);
+      border-radius: 3px;
+      padding: 5px 8px;
+      margin: 12px 0;
       font-size: 10px;
     }
 
-    .car-link {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 800;
-      margin-top: 5px;
+    .spec-list {
+      border-top: 1px solid var(--border);
+      margin-top: 9px;
     }
 
-    .empty-message {
-      display: none;
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    .spec-row span:first-child { color: var(--muted); }
+
+    .spec-row span:last-child {
+      text-align: right;
+      color: #eee;
+      font-weight: 600;
+    }
+
+    .price-status {
+      background: #202020;
+      color: #ccc;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-top: 13px;
+    }
+
+    .price-status strong {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .highlights {
+      margin: 13px 0;
+      padding-left: 17px;
+      color: #ccc;
+      font-size: 11px;
+    }
+
+    .highlights li { margin: 4px 0; }
+
+    .source-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .source-name {
+      display: block;
+      color: #888;
+      font-size: 10px;
+      margin-top: 3px;
+    }
+
+    .empty {
       color: var(--muted);
       text-align: center;
       padding: 35px;
-      grid-column: 1 / -1;
+      grid-column: 1/-1;
     }
 
-    /* COMPARISON */
-
-    .comparison {
-      background: #111;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
+    .comparison { background: #111; }
 
     .compare-box {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 9px;
       padding: 25px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 8px;
     }
 
     .compare-selects {
@@ -436,29 +391,30 @@
       gap: 15px;
     }
 
-    .compare-selects select {
-      width: 100%;
-      background: #090909;
-      color: white;
-      border: 1px solid #444;
-      padding: 14px;
-      border-radius: 5px;
-      margin-top: 7px;
-    }
-
     .compare-selects label {
       color: var(--muted);
       font-size: 12px;
     }
 
+    .compare-selects select {
+      width: 100%;
+      padding: 13px;
+      margin-top: 6px;
+      background: #090909;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 4px;
+    }
+
     .compare-button {
-      margin-top: 18px;
-      border: 0;
       background: var(--gold);
       color: #111;
-      padding: 13px 22px;
-      border-radius: 5px;
+      border: 0;
+      border-radius: 4px;
+      padding: 12px 20px;
       font-weight: 800;
+      margin-top: 18px;
+      cursor: pointer;
     }
 
     .compare-result {
@@ -469,498 +425,449 @@
     .compare-result table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 430px;
+      min-width: 450px;
     }
 
-    .compare-result th,
-    .compare-result td {
-      border-bottom: 1px solid var(--border);
+    .compare-result td,
+    .compare-result th {
+      padding: 12px;
       text-align: left;
-      padding: 13px;
+      border-bottom: 1px solid var(--border);
       font-size: 12px;
     }
 
-    .compare-result th {
-      color: var(--gold);
-    }
-
-    /* ABOUT */
+    .compare-result th { color: var(--gold); }
 
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 50px;
+      gap: 40px;
       align-items: center;
     }
 
-    .about-panel {
-      min-height: 260px;
-      background:
-        radial-gradient(circle at center, rgba(214,173,85,.2), transparent 60%),
-        #171717;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .about-art {
+      min-height: 250px;
+      display: grid;
+      place-items: center;
       text-align: center;
-      padding: 30px;
+      background: radial-gradient(circle,rgba(214,173,85,.2),transparent 65%),#171717;
+      border: 1px solid var(--border);
+      border-radius: 8px;
     }
 
-    .about-panel strong {
-      font-family: 'Montserrat', sans-serif;
+    .about-art strong {
       color: var(--gold);
       font-size: 35px;
+      font-family: Montserrat,sans-serif;
     }
 
     .about-text p {
       color: var(--muted);
-      font-size: 14px;
-      margin: 15px 0;
+      font-size: 13px;
+      margin: 13px 0;
     }
 
-    /* FOOTER */
+    .disclaimer {
+      background: #17140e;
+      border: 1px solid rgba(214,173,85,.25);
+      padding: 17px;
+      color: #ccc;
+      font-size: 11px;
+      border-radius: 6px;
+      margin-top: 25px;
+    }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding: 35px 0;
       background: #070707;
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
     }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
       align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
     }
 
-    .footer-inner p {
-      color: var(--muted);
-      font-size: 11px;
+    footer p { color: #888; font-size: 11px; }
+
+    @media(max-width:850px) {
+      .car-grid { grid-template-columns: repeat(2,1fr); }
     }
 
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      font-size: 11px;
-      color: #ccc;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold);
-    }
-
-    @media (max-width: 850px) {
-      .car-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-grid {
-        gap: 25px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .navbar {
-        min-height: 65px;
-      }
-
-      .nav-links {
-        gap: 12px;
-        font-size: 10px;
-      }
-
-      .nav-button {
-        display: none;
-      }
-
-      .logo {
-        font-size: 19px;
-      }
-
-      .hero {
-        min-height: 480px;
-      }
-
-      .hero h1 {
-        letter-spacing: -2px;
-      }
-
-      .hero p {
-        font-size: 14px;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .stat {
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .car-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .compare-selects,
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      section.content-section {
-        padding: 60px 0;
-      }
+    @media(max-width:600px) {
+      .navbar { min-height: 65px; }
+      .nav-links { gap: 12px; font-size: 10px; }
+      .nav-cta { display: none; }
+      .logo { font-size: 18px; }
+      .hero { min-height: 420px; }
+      .hero h1 { letter-spacing: -2px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: 0; border-bottom: 1px solid var(--border); }
+      .car-grid { grid-template-columns: 1fr; }
+      .compare-selects,.about-grid { grid-template-columns: 1fr; }
+      .section-heading h2 { font-size: 27px; }
+      section { padding: 55px 0; }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <div class="container navbar">
-      <a href="#" class="logo">WHEELZEN<span> PRO</span></a>
+<header>
+  <div class="container navbar">
+    <a href="#" class="logo">WHEELZEN<span> PRO</span></a>
 
-      <nav class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#cars">Cars</a>
-        <a href="#compare">Compare</a>
-        <a href="#about">About</a>
-      </nav>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#cars">Cars</a>
+      <a href="#compare">Compare</a>
+      <a href="#about">About</a>
+    </nav>
 
-      <a href="#cars" class="nav-button">EXPLORE CARS</a>
+    <a class="nav-cta" href="#cars">EXPLORE CARS</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="eyebrow">Automotive intelligence</div>
+      <h1>DRIVE THE <span>FUTURE.</span></h1>
+      <p>
+        Explore cars, discover technology and compare vehicle
+        specifications using manufacturer and distributor sources.
+      </p>
+      <a class="btn" href="#cars">EXPLORE VEHICLES</a>
     </div>
-  </header>
+  </section>
 
-  <main>
+  <div class="container stats">
+    <div class="stat">
+      <strong>GLOBAL</strong>
+      <span>Automotive coverage</span>
+    </div>
+    <div class="stat">
+      <strong>OFFICIAL</strong>
+      <span>Source links</span>
+    </div>
+    <div class="stat">
+      <strong>WHEELZEN</strong>
+      <span>Drive the future</span>
+    </div>
+  </div>
 
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <div class="eyebrow">The world of automobiles</div>
+  <section id="cars">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Vehicle database</div>
+        <h2>EXPLORE CARS</h2>
+        <p>Explore vehicle profiles and open their original information sources.</p>
+      </div>
 
-          <h1>DRIVE THE <span>FUTURE.</span></h1>
+      <div class="search-panel">
+        <input id="carSearch" type="search"
+          placeholder="Search car, brand, fuel or market...">
 
-          <p>
-            Discover the latest cars, automotive technology,
-            reviews and innovations from Pakistan and around
-            the world.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#cars" class="btn-primary">EXPLORE CARS</a>
-            <a href="#compare" class="btn-secondary">COMPARE CARS</a>
-          </div>
+        <div class="filters">
+          <button class="filter-btn active" data-category="All">All</button>
+          <button class="filter-btn" data-category="SUV">SUV</button>
+          <button class="filter-btn" data-category="Sedan">Sedan</button>
+          <button class="filter-btn" data-category="Sports Car">Sports Cars</button>
+          <button class="filter-btn" data-category="Electric SUV">Electric</button>
         </div>
       </div>
-    </section>
 
-    <div class="container stats">
-      <div class="stat">
-        <strong>GLOBAL</strong>
-        <span>Automotive coverage</span>
+      <div class="car-grid" id="carGrid">
+        <p class="empty">Loading vehicle database...</p>
       </div>
 
-      <div class="stat">
-        <strong>ALL BRANDS</strong>
-        <span>Discover manufacturers</span>
-      </div>
-
-      <div class="stat">
-        <strong>ONE PLACE</strong>
-        <span>Your car destination</span>
+      <div class="disclaimer">
+        <strong>Data note:</strong> Specifications can differ by model year,
+        country and variant. Always check the linked official source before
+        making a purchase decision. A source link does not mean every field
+        has been independently verified.
       </div>
     </div>
+  </section>
 
-    <section class="content-section" id="cars">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">Discover your next car</div>
-          <h2>EXPLORE AUTOMOBILES</h2>
-          <p>Search and explore our starter collection of vehicles.</p>
-        </div>
-
-        <div class="search-panel">
-          <input
-            type="search"
-            id="carSearch"
-            placeholder="Search by car name, brand or category..."
-            aria-label="Search cars"
-          >
-
-          <div class="filters">
-            <button class="filter-btn active" data-category="All">All Cars</button>
-            <button class="filter-btn" data-category="SUV">SUV</button>
-            <button class="filter-btn" data-category="Sedan">Sedan</button>
-            <button class="filter-btn" data-category="Sports Car">Sports Cars</button>
-            <button class="filter-btn" data-category="Electric SUV">Electric</button>
-          </div>
-        </div>
-
-        <div class="car-grid" id="carGrid">
-          <p class="empty-message">Loading cars...</p>
-        </div>
-
+  <section class="comparison" id="compare">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Make informed comparisons</div>
+        <h2>COMPARE VEHICLES</h2>
+        <p>Compare the information currently available in our database.</p>
       </div>
-    </section>
 
-    <section class="content-section comparison" id="compare">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">Make a smart choice</div>
-          <h2>COMPARE CARS</h2>
-          <p>Choose two cars to compare their available profile information.</p>
-        </div>
-
-        <div class="compare-box">
-
-          <div class="compare-selects">
-            <div>
-              <label for="carOne">First car</label>
-              <select id="carOne"></select>
-            </div>
-
-            <div>
-              <label for="carTwo">Second car</label>
-              <select id="carTwo"></select>
-            </div>
-          </div>
-
-          <button class="compare-button" id="compareButton">
-            COMPARE NOW
-          </button>
-
-          <div class="compare-result" id="compareResult">
-            <p style="color:#aaa;font-size:13px;margin-top:18px;">
-              Select two cars and tap Compare Now.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section" id="about">
-      <div class="container about-grid">
-
-        <div class="about-panel">
+      <div class="compare-box">
+        <div class="compare-selects">
           <div>
-            <strong>WHEELZEN</strong>
-            <p style="color:#ccc;letter-spacing:3px;font-size:11px;">
-              DRIVE THE FUTURE
-            </p>
+            <label for="carOne">First vehicle</label>
+            <select id="carOne"></select>
+          </div>
+          <div>
+            <label for="carTwo">Second vehicle</label>
+            <select id="carTwo"></select>
           </div>
         </div>
 
-        <div class="about-text">
-          <div class="eyebrow">Who we are</div>
-          <h2 style="font-family:Montserrat;font-size:32px;">
-            MORE THAN JUST CARS.
-          </h2>
+        <button class="compare-button" id="compareButton">
+          COMPARE NOW
+        </button>
 
-          <p>
-            Wheelzen Pro is an automotive platform built for
-            people who love cars, innovation and technology.
+        <div class="compare-result" id="compareResult">
+          <p style="color:#aaa;font-size:12px;margin-top:15px;">
+            Select two vehicles to begin.
           </p>
-
-          <p>
-            Our goal is to bring automotive information from
-            Pakistan and the global automotive industry
-            together in one place.
-          </p>
-
-          <a href="#cars" class="btn-primary">DISCOVER MORE</a>
         </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <a href="#" class="logo">WHEELZEN<span> PRO</span></a>
-
-      <p>© <span id="year"></span> Wheelzen Pro. All rights reserved.</p>
-
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#cars">Cars</a>
-        <a href="#about">About</a>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script src="cars.js"></script>
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-art">
+        <div>
+          <strong>WHEELZEN</strong>
+          <p style="letter-spacing:3px;color:#ccc;font-size:11px;">
+            DRIVE THE FUTURE
+          </p>
+        </div>
+      </div>
 
-  <script>
-    const carGrid = document.getElementById("carGrid");
-    const searchInput = document.getElementById("carSearch");
-    const filterButtons = document.querySelectorAll(".filter-btn");
+      <div class="about-text">
+        <div class="eyebrow">About our platform</div>
+        <h2>BUILT FOR CAR LOVERS.</h2>
+        <p>
+          Wheelzen Pro is an automotive information platform
+          covering Pakistan and the worldwide automotive industry.
+        </p>
+        <p>
+          Our goal is to make vehicle information easier to
+          explore, understand and compare.
+        </p>
+        <a href="#cars" class="btn">EXPLORE DATABASE</a>
+      </div>
+    </div>
+  </section>
 
-    const carOne = document.getElementById("carOne");
-    const carTwo = document.getElementById("carTwo");
-    const compareResult = document.getElementById("compareResult");
+</main>
 
-    const cars = window.WHEELZEN_CARS || [];
+<footer>
+  <div class="container footer-inner">
+    <a href="#" class="logo">WHEELZEN<span> PRO</span></a>
+    <p>© <span id="year"></span> Wheelzen Pro. All rights reserved.</p>
+    <p>Drive the Future.</p>
+  </div>
+</footer>
 
-    let activeCategory = "All";
+<script src="cars.js"></script>
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+<script>
+  const cars = window.WHEELZEN_CARS || [];
 
-    function renderCars() {
-      const search = searchInput.value.toLowerCase().trim();
+  const carGrid = document.getElementById("carGrid");
+  const searchInput = document.getElementById("carSearch");
+  const filterButtons = document.querySelectorAll(".filter-btn");
 
-      const filteredCars = cars.filter(car => {
-        const matchesSearch =
-          car.name.toLowerCase().includes(search) ||
-          car.brand.toLowerCase().includes(search) ||
-          car.category.toLowerCase().includes(search) ||
-          car.fuel.toLowerCase().includes(search);
+  const carOne = document.getElementById("carOne");
+  const carTwo = document.getElementById("carTwo");
+  const compareResult = document.getElementById("compareResult");
 
-        const matchesCategory =
-          activeCategory === "All" ||
-          car.category === activeCategory;
+  let activeCategory = "All";
 
-        return matchesSearch && matchesCategory;
-      });
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 
-      if (filteredCars.length === 0) {
-        carGrid.innerHTML =
-          '<p class="empty-message" style="display:block;">No cars found. Try another search.</p>';
-        return;
-      }
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
 
-      carGrid.innerHTML = filteredCars.map(car => `
-        <article class="car-card">
-          <div class="car-visual">
-            <span class="car-number">WHEELZEN COLLECTION</span>
-            <span class="car-symbol">${car.brand}</span>
-          </div>
+  function makeSpecs(car) {
+    const specs = car.specs || {};
 
-          <div class="car-info">
-            <span class="car-category">${car.category}</span>
-            <h3>${car.name}</h3>
-            <p>${car.description}</p>
+    return Object.entries(specs).slice(0, 5).map(([key, value]) => `
+      <div class="spec-row">
+        <span>${escapeHTML(key.replace(/([A-Z])/g, " $1"))}</span>
+        <span>${escapeHTML(value)}</span>
+      </div>
+    `).join("");
+  }
 
-            <div class="car-tags">
-              <span>${car.fuel}</span>
-              <span>${car.transmission}</span>
-              <span>${car.country}</span>
-            </div>
+  function renderCars() {
+    const query = searchInput.value.toLowerCase().trim();
 
-            <a class="car-link"
-               href="${car.officialWebsite}"
-               target="_blank"
-               rel="noopener noreferrer">
-              MANUFACTURER WEBSITE ↗
-            </a>
-          </div>
-        </article>
-      `).join("");
-    }
+    const filtered = cars.filter(car => {
+      const searchable = [
+        car.name, car.brand, car.category, car.fuel,
+        car.country, car.market, car.modelYear
+      ].join(" ").toLowerCase();
 
-    searchInput.addEventListener("input", renderCars);
+      const matchesSearch = searchable.includes(query);
+      const matchesCategory =
+        activeCategory === "All" || car.category === activeCategory;
 
-    filterButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        filterButtons.forEach(item => item.classList.remove("active"));
-
-        button.classList.add("active");
-        activeCategory = button.dataset.category;
-
-        renderCars();
-      });
+      return matchesSearch && matchesCategory;
     });
 
-    function populateCompareOptions() {
-      carOne.innerHTML = "";
-      carTwo.innerHTML = "";
-
-      cars.forEach(car => {
-        const optionOne = document.createElement("option");
-        optionOne.value = car.id;
-        optionOne.textContent = car.name;
-
-        const optionTwo = document.createElement("option");
-        optionTwo.value = car.id;
-        optionTwo.textContent = car.name;
-
-        carOne.appendChild(optionOne);
-        carTwo.appendChild(optionTwo);
-      });
-
-      if (cars.length > 1) {
-        carTwo.value = cars[1].id;
-      }
-    }
-
-    function compareCars() {
-      const first = cars.find(car => car.id == carOne.value);
-      const second = cars.find(car => car.id == carTwo.value);
-
-      if (!first || !second) {
-        compareResult.innerHTML =
-          "<p>Please select two cars.</p>";
-        return;
-      }
-
-      if (first.id === second.id) {
-        compareResult.innerHTML =
-          '<p style="color:#d6ad55;">Please choose two different cars.</p>';
-        return;
-      }
-
-      const rows = [
-        ["Brand", first.brand, second.brand],
-        ["Category", first.category, second.category],
-        ["Country", first.country, second.country],
-        ["Fuel", first.fuel, second.fuel],
-        ["Transmission", first.transmission, second.transmission],
-        ["Description", first.description, second.description]
-      ];
-
-      compareResult.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>FEATURE</th>
-              <th>${first.name}</th>
-              <th>${second.name}</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map(row => `
-              <tr>
-                <td>${row[0]}</td>
-                <td>${row[1]}</td>
-                <td>${row[2]}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-        <p style="color:#888;font-size:11px;margin-top:12px;">
-          This comparison uses the starter profiles. It does not
-          represent verified model-year specifications.
-        </p>
-      `;
-    }
-
-    document.getElementById("compareButton")
-      .addEventListener("click", compareCars);
-
-    if (cars.length > 0) {
-      renderCars();
-      populateCompareOptions();
-    } else {
+    if (!filtered.length) {
       carGrid.innerHTML =
-        '<p style="color:#e6bd68;grid-column:1/-1;">Car data could not load. Check that cars.js is in the same folder as index.html.</p>';
+        '<p class="empty">No vehicles found. Try another search.</p>';
+      return;
     }
-  </script>
+
+    carGrid.innerHTML = filtered.map(car => `
+      <article class="car-card">
+        <div class="car-visual">
+          <span>WHEELZEN VEHICLE DATABASE</span>
+          <strong>${escapeHTML(car.brand)}</strong>
+        </div>
+
+        <div class="car-info">
+          <div class="category">${escapeHTML(car.category)}</div>
+          <h3>${escapeHTML(car.name)}</h3>
+          <p>${escapeHTML(car.description)}</p>
+
+          <div class="market">
+            ${escapeHTML(car.market || "Market not specified")}
+            · ${escapeHTML(car.modelYear || "Year not specified")}
+          </div>
+
+          <div class="spec-list">
+            ${makeSpecs(car)}
+          </div>
+
+          <div class="price-status">
+            <strong>Price information</strong>
+            ${car.pricePKR
+              ? "PKR " + escapeHTML(car.pricePKR)
+              : "Price not currently verified"}
+            <br>
+            ${escapeHTML(car.priceNote || "")}
+          </div>
+
+          <ul class="highlights">
+            ${(car.highlights || []).map(item =>
+              `<li>${escapeHTML(item)}</li>`
+            ).join("")}
+          </ul>
+
+          <a class="source-link"
+             href="${escapeHTML(car.source || car.officialWebsite)}"
+             target="_blank"
+             rel="noopener noreferrer">
+            VIEW OFFICIAL SOURCE ↗
+          </a>
+
+          <span class="source-name">
+            ${escapeHTML(car.sourceName || "Manufacturer source")}
+            · ${escapeHTML(car.sourceType || "Source")}
+          </span>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  searchInput.addEventListener("input", renderCars);
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      activeCategory = button.dataset.category;
+      renderCars();
+    });
+  });
+
+  function populateSelects() {
+    cars.forEach(car => {
+      const first = document.createElement("option");
+      first.value = car.id;
+      first.textContent = car.name;
+
+      const second = document.createElement("option");
+      second.value = car.id;
+      second.textContent = car.name;
+
+      carOne.appendChild(first);
+      carTwo.appendChild(second);
+    });
+
+    if (cars.length > 1) {
+      carTwo.value = cars[1].id;
+    }
+  }
+
+  function compareVehicles() {
+    const first = cars.find(car => car.id == carOne.value);
+    const second = cars.find(car => car.id == carTwo.value);
+
+    if (!first || !second) {
+      compareResult.textContent = "Please select two vehicles.";
+      return;
+    }
+
+    if (first.id === second.id) {
+      compareResult.textContent = "Choose two different vehicles.";
+      return;
+    }
+
+    const keys = new Set([
+      ...Object.keys(first.specs || {}),
+      ...Object.keys(second.specs || {})
+    ]);
+
+    const rows = [...keys].map(key => {
+      const firstValue = first.specs?.[key] ?? "Not available";
+      const secondValue = second.specs?.[key] ?? "Not available";
+
+      return `
+        <tr>
+          <td>${escapeHTML(key.replace(/([A-Z])/g, " $1"))}</td>
+          <td>${escapeHTML(firstValue)}</td>
+          <td>${escapeHTML(secondValue)}</td>
+        </tr>
+      `;
+    }).join("");
+
+    compareResult.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>SPECIFICATION</th>
+            <th>${escapeHTML(first.name)}</th>
+            <th>${escapeHTML(second.name)}</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p style="color:#888;font-size:10px;margin-top:12px;">
+        Missing values are shown as Not available. Vehicles may
+        have different market specifications and model years.
+      </p>
+    `;
+  }
+
+  document.getElementById("compareButton")
+    .addEventListener("click", compareVehicles);
+
+  if (cars.length) {
+    renderCars();
+    populateSelects();
+  } else {
+    carGrid.innerHTML =
+      '<p class="empty">Vehicle data could not load. Check that cars.js is in the same folder.</p>';
+  }
+</script>
 
 </body>
 </html>
