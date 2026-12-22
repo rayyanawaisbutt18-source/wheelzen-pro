@@ -4,254 +4,266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WheelZen Cars | Drive the Future</title>
-<meta name="description" content="Discover luxury cars, SUVs, electric vehicles and automotive information with WheelZen Cars.">
+
+<title>WheelZen Cars | Luxury Automotive</title>
+<meta name="description" content="Explore luxury cars, SUVs, electric vehicles and verified manufacturer specifications at WheelZen Cars.">
 
 <style>
 :root {
-  --gold: #e7bd59;
-  --black: #090909;
-  --panel: #151515;
-  --white: #f5f5f5;
-  --muted: #aaa;
+  --gold:#e7bd59;
+  --black:#090909;
+  --panel:#171717;
+  --white:#f5f5f5;
+  --muted:#aaa;
 }
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-html { scroll-behavior: smooth; }
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
 body {
-  background: var(--black);
-  color: var(--white);
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+  background:var(--black);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
 }
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 7%;
-  border-bottom: 1px solid #292929;
-  position: sticky;
-  top: 0;
-  background: rgba(9,9,9,.97);
-  z-index: 10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  border-bottom:1px solid #292929;
+  position:sticky;
+  top:0;
+  background:rgba(9,9,9,.97);
+  z-index:10;
 }
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-}
-.logo span { color: var(--gold); }
-nav {
-  display: flex;
-  gap: 22px;
-}
+.logo {font-size:23px;font-weight:bold}
+.logo span,h1 span,h2 span {color:var(--gold)}
+nav {display:flex;gap:22px}
 nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
+  color:white;
+  text-decoration:none;
+  font-size:14px;
 }
-nav a:hover { color: var(--gold); }
+nav a:hover {color:var(--gold)}
 
 .hero {
-  min-height: 520px;
-  display: flex;
-  align-items: center;
-  padding: 70px 8%;
+  min-height:520px;
+  display:flex;
+  align-items:center;
+  padding:70px 8%;
   background:
-    linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.25)),
+    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.3)),
     url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800")
     center/cover;
 }
-.hero-content { max-width: 600px; }
+.hero-content {max-width:600px}
 .tag {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 12px;
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
 }
 h1 {
-  font-size: clamp(42px,7vw,76px);
-  line-height: 1.08;
-  margin: 20px 0;
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.08;
+  margin:20px 0;
 }
-h1 span, h2 span { color: var(--gold); }
-.hero p {
-  color: #ddd;
-  max-width: 470px;
-}
+.hero p {color:#ddd;max-width:470px}
 .btn {
-  display: inline-block;
-  background: var(--gold);
-  color: #111;
-  padding: 13px 24px;
-  text-decoration: none;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-  margin-top: 25px;
-  border-radius: 3px;
+  display:inline-block;
+  background:var(--gold);
+  color:#111;
+  padding:13px 24px;
+  text-decoration:none;
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
+  margin-top:20px;
+  border-radius:3px;
 }
-section { padding: 75px 8%; }
-.section-heading { margin-bottom: 30px; }
-.section-heading h2 { font-size: 34px; }
-.section-heading p { color: var(--muted); }
+section {padding:75px 8%}
+.section-heading {margin-bottom:30px}
+.section-heading h2 {font-size:34px}
+.section-heading p {color:var(--muted)}
 
 .search {
-  width: 100%;
-  max-width: 350px;
-  margin-bottom: 25px;
-  background: #191919;
-  border: 1px solid #444;
-  color: white;
-  padding: 12px 16px;
-  border-radius: 3px;
+  width:100%;
+  max-width:350px;
+  margin-bottom:25px;
+  background:#191919;
+  border:1px solid #444;
+  color:white;
+  padding:13px;
+  border-radius:3px;
 }
 .filters {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 25px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
 }
 .filters button {
-  background: #191919;
-  border: 1px solid #444;
-  color: white;
-  padding: 12px 16px;
-  border-radius: 3px;
-  cursor: pointer;
+  background:#191919;
+  border:1px solid #444;
+  color:white;
+  padding:12px 16px;
+  border-radius:3px;
+  cursor:pointer;
 }
 .filters button.active,
 .filters button:hover {
-  background: var(--gold);
-  color: #111;
+  background:var(--gold);
+  color:#111;
 }
 .car-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-  gap: 22px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
 }
 .car-card {
-  background: var(--panel);
-  border: 1px solid #292929;
-  overflow: hidden;
-  border-radius: 5px;
+  background:var(--panel);
+  border:1px solid #292929;
+  overflow:hidden;
+  border-radius:5px;
 }
 .car-card img {
-  width: 100%;
-  height: 185px;
-  object-fit: cover;
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
 }
-.car-info { padding: 20px; }
-.car-info h3 { font-size: 19px; }
+.car-info {padding:20px}
+.car-info h3 {font-size:19px}
 .car-info p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 8px 0;
+  color:var(--muted);
+  font-size:13px;
+  margin:8px 0;
 }
-.car-info strong { color: var(--gold); }
+.car-info strong {color:var(--gold)}
 .car-info button {
-  width: 100%;
-  padding: 11px;
-  margin-top: 15px;
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  cursor: pointer;
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  cursor:pointer;
+  font-weight:bold;
 }
 .car-info button:hover {
-  background: var(--gold);
-  color: black;
+  background:var(--gold);
+  color:black;
 }
 
 .features {
-  background: #121212;
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-  gap: 20px;
+  background:#121212;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
 }
 .feature {
-  border: 1px solid #333;
-  padding: 25px;
+  border:1px solid #333;
+  padding:25px;
 }
-.feature h3 {
-  color: var(--gold);
-  margin-bottom: 8px;
-}
-.feature p {
-  color: var(--muted);
-  font-size: 14px;
-}
-.about { max-width: 750px; }
-.about p {
-  color: #bbb;
-  margin-top: 15px;
-}
-.contact {
-  background: #121212;
-  text-align: center;
-}
+.feature h3 {color:var(--gold);margin-bottom:8px}
+.feature p {color:var(--muted);font-size:14px}
+.about {max-width:750px}
+.about p {color:#bbb;margin-top:15px}
+.contact {background:#121212;text-align:center}
 footer {
-  padding: 25px 8%;
-  text-align: center;
-  color: #888;
-  font-size: 13px;
-  border-top: 1px solid #333;
+  padding:25px 8%;
+  text-align:center;
+  color:#888;
+  font-size:13px;
+  border-top:1px solid #333;
 }
-footer span { color: var(--gold); }
+footer span {color:var(--gold)}
 
-/* Details popup */
+/* DETAILS WINDOW */
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.85);
-  z-index: 100;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.88);
+  z-index:100;
+  justify-content:center;
+  align-items:center;
+  padding:16px;
 }
-.modal.show { display: flex; }
+.modal.show {display:flex}
 .modal-content {
-  background: #181818;
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  padding: 28px;
-  width: 100%;
-  max-width: 420px;
-  position: relative;
-}
-.modal-content h2 {
-  color: var(--gold);
-  margin-bottom: 15px;
-}
-.modal-content p {
-  color: #ccc;
-  margin: 10px 0;
+  background:#181818;
+  border:1px solid var(--gold);
+  border-radius:9px;
+  padding:27px;
+  width:100%;
+  max-width:520px;
+  max-height:85vh;
+  overflow-y:auto;
+  position:relative;
 }
 .close {
-  position: absolute;
-  top: 12px;
-  right: 18px;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 28px;
-  cursor: pointer;
+  position:absolute;
+  top:10px;
+  right:17px;
+  background:none;
+  border:0;
+  color:white;
+  font-size:30px;
+  cursor:pointer;
+}
+.modal-content h2 {
+  color:var(--gold);
+  font-size:27px;
+  margin:12px 35px 8px 0;
+}
+.modal-subtitle {color:#aaa;margin-bottom:20px}
+.spec-list {
+  margin:15px 0;
+}
+.spec-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid #333;
+  font-size:14px;
+}
+.spec-row span:first-child {color:#aaa}
+.spec-row strong {
+  text-align:right;
+  color:white;
+}
+.modal-note {
+  color:#999;
+  font-size:12px;
+  margin-top:17px;
+}
+.source-link {
+  display:inline-block;
+  margin-top:17px;
+  color:var(--gold);
+  text-decoration:none;
+  border-bottom:1px solid var(--gold);
+  font-size:14px;
+}
+.no-results {
+  display:none;
+  color:#aaa;
+  padding:25px 0;
 }
 
 @media(max-width:650px) {
   header {
-    flex-direction: column;
-    gap: 12px;
+    flex-direction:column;
+    gap:12px;
   }
   nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 13px;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:13px;
   }
-  .hero { min-height: 450px; }
-  section { padding: 55px 6%; }
+  .hero {min-height:450px}
+  section {padding:55px 6%}
+  .spec-row {font-size:13px}
 }
 </style>
 </head>
@@ -287,7 +299,7 @@ footer span { color: var(--gold); }
   <div class="section-heading">
     <div class="tag">OUR COLLECTION</div>
     <h2>Explore <span>Cars</span></h2>
-    <p>Discover vehicles from around the world.</p>
+    <p>Explore vehicles and their manufacturer specifications.</p>
   </div>
 
   <input class="search" id="search"
@@ -301,69 +313,8 @@ footer span { color: var(--gold); }
     <button data-filter="Sports">Sports</button>
   </div>
 
-  <div class="car-grid" id="carGrid">
-
-    <article class="car-card" data-category="Luxury">
-      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700" alt="Porsche">
-      <div class="car-info">
-        <h3>Porsche 911</h3>
-        <p>Luxury • Sports Car</p>
-        <strong>Price: Check latest price</strong>
-        <button onclick="details('Porsche 911','Luxury sports car')">View Details</button>
-      </div>
-    </article>
-
-    <article class="car-card" data-category="Luxury">
-      <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700" alt="BMW">
-      <div class="car-info">
-        <h3>BMW 5 Series</h3>
-        <p>Luxury • Sedan</p>
-        <strong>Price: Check latest price</strong>
-        <button onclick="details('BMW 5 Series','Luxury executive sedan')">View Details</button>
-      </div>
-    </article>
-
-    <article class="car-card" data-category="SUV">
-      <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700" alt="Mercedes SUV">
-      <div class="car-info">
-        <h3>Mercedes-Benz G-Class</h3>
-        <p>Luxury • SUV</p>
-        <strong>Price: Check latest price</strong>
-        <button onclick="details('Mercedes-Benz G-Class','Luxury off-road SUV')">View Details</button>
-      </div>
-    </article>
-
-    <article class="car-card" data-category="Electric">
-      <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700" alt="Tesla">
-      <div class="car-info">
-        <h3>Tesla Model 3</h3>
-        <p>Electric • Sedan</p>
-        <strong>Price: Check latest price</strong>
-        <button onclick="details('Tesla Model 3','Fully electric sedan')">View Details</button>
-      </div>
-    </article>
-
-    <article class="car-card" data-category="SUV">
-      <img src="https://images.unsplash.com/photo-1517783999520-f068d7431a60?w=700" alt="SUV">
-      <div class="car-info">
-        <h3>Toyota Land Cruiser</h3>
-        <p>SUV • Off-road</p>
-        <strong>Price: Check latest price</strong>
-        <button onclick="details('Toyota Land Cruiser','Luxury off-road SUV')">View Details</button>
-      </div>
-    </article>
-
-    <article class="car-card" data-category="Sports">
-      <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=700" alt="Ferrari">
-      <div class="car-info">
-        <h3>Ferrari Sports Car</h3>
-        <p>Sports • Performance</p>
-        <strong>Price: Check latest price</strong>
-        <button onclick="details('Ferrari Sports Car','High-performance sports car')">View Details</button>
-      </div>
-    </article>
-
-  </div>
+  <div class="car-grid" id="carGrid"></div>
+  <p class="no-results" id="noResults">No matching cars found.</p>
 </section>
 
 <section class="features" id="markets">
@@ -373,15 +324,15 @@ footer span { color: var(--gold); }
   </div>
   <div class="feature">
     <h3>Global Market</h3>
-    <p>Discover cars from international markets.</p>
+    <p>Discover international automotive models.</p>
   </div>
   <div class="feature">
     <h3>Electric Cars</h3>
     <p>Explore modern electric vehicle technology.</p>
   </div>
   <div class="feature">
-    <h3>Latest News</h3>
-    <p>Stay informed about automotive developments.</p>
+    <h3>Car Specifications</h3>
+    <p>Find manufacturer-published vehicle information.</p>
   </div>
 </section>
 
@@ -413,14 +364,20 @@ footer span { color: var(--gold); }
 
 </main>
 
-<!-- Car Details Popup -->
+<!-- DETAILS POPUP -->
 <div class="modal" id="detailsModal">
   <div class="modal-content">
-    <button class="close" onclick="closeDetails()">&times;</button>
-    <div class="tag">WHEELZEN CARS</div>
-    <h2 id="modalTitle">Car Details</h2>
-    <p id="modalDescription"></p>
-    <p>Detailed specifications coming soon.</p>
+    <button class="close" onclick="closeDetails()" aria-label="Close">&times;</button>
+    <div class="tag">WHEELZEN VERIFIED SPECS</div>
+    <h2 id="modalTitle"></h2>
+    <p class="modal-subtitle" id="modalSubtitle"></p>
+    <div class="spec-list" id="specList"></div>
+    <p class="modal-note" id="modalNote"></p>
+    <a class="source-link" id="sourceLink"
+       href="#" target="_blank" rel="noopener">
+       View manufacturer source ↗
+    </a>
+    <br>
     <button class="btn" onclick="closeDetails()">CLOSE</button>
   </div>
 </div>
@@ -431,62 +388,240 @@ footer span { color: var(--gold); }
 </footer>
 
 <script>
-const buttons = document.querySelectorAll(".filters button");
-const cards = document.querySelectorAll(".car-card");
-const search = document.getElementById("search");
 
-let selected = "All";
+/* VEHICLE DATABASE */
 
-function updateCars() {
-  const term = search.value.toLowerCase();
+const cars = [
 
-  cards.forEach(card => {
-    const matchesCategory =
-      selected === "All" ||
-      card.dataset.category === selected;
+{
+ id:"porsche",
+ name:"Porsche 911 Carrera",
+ category:"Sports",
+ type:"Luxury Sports Car",
+ image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800",
+ description:"Porsche 911 Carrera - US specification.",
+ specs:[
+  ["Engine","2,981 cc flat-six"],
+  ["Power","388 hp"],
+  ["Torque","331 lb-ft"],
+  ["0-60 mph","3.9 seconds"],
+  ["Top track speed","183 mph"],
+  ["Transmission","8-speed PDK"],
+  ["Drive","Rear-wheel drive"]
+ ],
+ note:"Manufacturer figures for the cited US Carrera specification. Equipment and performance vary by version.",
+ source:"https://www.porsche.com/usa/models/911/carrera-models/911-carrera/"
+},
 
-    const matchesSearch =
-      card.innerText.toLowerCase().includes(term);
+{
+ id:"bmw",
+ name:"BMW 530i (5 Series)",
+ category:"Luxury",
+ type:"Luxury Executive Sedan",
+ image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800",
+ description:"BMW 530i Sedan - US specification.",
+ specs:[
+  ["Engine","2.0L turbocharged inline-four"],
+  ["Power","255 hp"],
+  ["Torque","295 lb-ft"],
+  ["0-60 mph","5.9 seconds"],
+  ["Transmission","8-speed automatic"],
+  ["Drive","Rear-wheel drive"],
+  ["Seating","5 passengers"]
+ ],
+ note:"Figures are for the US BMW 530i specification. Other 5 Series variants have different specifications.",
+ source:"https://www.bmwusa.com/vehicles/5-series/sedan/bmw-5-series-sedan-technical-data.html"
+},
 
-    card.style.display =
-      matchesCategory && matchesSearch ? "" : "none";
-  });
+{
+ id:"mercedes",
+ name:"Mercedes-Benz G 550",
+ category:"SUV",
+ type:"Luxury Off-road SUV",
+ image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+ description:"2026 Mercedes-Benz G 550 - US specification.",
+ specs:[
+  ["Engine","3.0L turbo inline-six with hybrid assist"],
+  ["Power","443 hp"],
+  ["Torque","413 lb-ft"],
+  ["0-60 mph","5.3 seconds"],
+  ["Transmission","9G-TRONIC 9-speed"],
+  ["Drive","Permanent AWD with 2-speed transfer case"],
+  ["Seating","5 passengers"],
+  ["Cargo capacity","37.4 cu ft"]
+ ],
+ note:"Specifications refer to the US-market G 550. Other G-Class versions may differ.",
+ source:"https://www.mbusa.com/en/vehicles/model/g-class/suv/g550w4"
+},
+
+{
+ id:"tesla",
+ name:"Tesla Model 3 RWD",
+ category:"Electric",
+ type:"Electric Sedan",
+ image:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800",
+ description:"Tesla Model 3 Rear-Wheel Drive.",
+ specs:[
+  ["Powertrain","Fully electric"],
+  ["EPA estimated range","321 miles"],
+  ["0-60 mph","5.8 seconds"],
+  ["Drive","Rear-wheel drive"],
+  ["Seating","5 passengers"],
+  ["Cargo capacity","24 cu ft"],
+  ["Maximum charging power","225 kW"]
+ ],
+ note:"Tesla's published US-market figures. EPA range and equipment depend on model configuration.",
+ source:"https://www.tesla.com/model3/3"
+},
+
+{
+ id:"toyota",
+ name:"Toyota Land Cruiser 2025",
+ category:"SUV",
+ type:"Hybrid Off-road SUV",
+ image:"https://images.unsplash.com/photo-1517783999520-f068d7431a60?w=800",
+ description:"2025 Toyota Land Cruiser - US-market 250 Series.",
+ specs:[
+  ["Engine","2.4L turbocharged hybrid"],
+  ["Combined power","326 hp"],
+  ["Torque","465 lb-ft"],
+  ["Transmission","8-speed automatic"],
+  ["Drive","Full-time 4WD"],
+  ["Differentials","Center and rear locking"],
+  ["Powertrain","i-FORCE MAX hybrid"]
+ ],
+ note:"2025 US-market Land Cruiser specifications. This is not a confirmed Pakistan-market trim.",
+ source:"https://pressroom.toyota.com/the-capable-toyota-land-cruiser-adventures-into-2025/"
+},
+
+{
+ id:"ferrari",
+ name:"Ferrari 296 GTB",
+ category:"Sports",
+ type:"Plug-in Hybrid Sports Car",
+ image:"https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=800",
+ description:"Ferrari 296 GTB plug-in hybrid.",
+ specs:[
+  ["Engine","2,992 cc 120-degree V6 twin-turbo"],
+  ["Combined power","830 cv"],
+  ["Engine power","663 cv"],
+  ["Maximum torque","740 Nm"],
+  ["0-100 km/h","2.9 seconds"],
+  ["Maximum speed","Over 330 km/h"],
+  ["Transmission","8-speed F1 DCT"],
+  ["Battery capacity","7.45 kWh"]
+ ],
+ note:"Ferrari manufacturer technical figures. Combined output and engine-only output are different measurements.",
+ source:"https://www.ferrari.com/content/dam/ferrari-fcom/news/corporate/2025/10/pdf/CS_Ferrari_SC40_gbr.pdf"
 }
 
-buttons.forEach(button => {
-  button.addEventListener("click", () => {
-    buttons.forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
+];
 
-    selected = button.dataset.filter;
-    updateCars();
-  });
-});
+/* DISPLAY VEHICLE CARDS */
 
-search.addEventListener("input", updateCars);
+const carGrid=document.getElementById("carGrid");
+const search=document.getElementById("search");
+const buttons=document.querySelectorAll(".filters button");
+let selected="All";
 
-function details(car, description) {
-  document.getElementById("modalTitle").textContent = car;
-  document.getElementById("modalDescription").textContent = description;
+function renderCars(){
 
-  document.getElementById("detailsModal").classList.add("show");
+ const term=search.value.toLowerCase();
+
+ const filtered=cars.filter(car=>{
+  const categoryMatch=
+   selected==="All" || car.category===selected;
+
+  const searchMatch=
+   (car.name+" "+car.type+" "+car.category)
+   .toLowerCase().includes(term);
+
+  return categoryMatch && searchMatch;
+ });
+
+ carGrid.innerHTML=filtered.map(car=>`
+  <article class="car-card">
+   <img src="${car.image}" alt="${car.name}" loading="lazy">
+   <div class="car-info">
+    <h3>${car.name}</h3>
+    <p>${car.type}</p>
+    <strong>Price: Not listed</strong>
+    <button onclick="details('${car.id}')">
+      VIEW DETAILS
+    </button>
+   </div>
+  </article>
+ `).join("");
+
+ document.getElementById("noResults").style.display=
+  filtered.length ? "none" : "block";
 }
 
-function closeDetails() {
-  document.getElementById("detailsModal").classList.remove("show");
+/* FILTER BUTTONS */
+
+buttons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  buttons.forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  selected=button.dataset.filter;
+  renderCars();
+ });
+});
+
+search.addEventListener("input",renderCars);
+
+/* OPEN VEHICLE DETAILS */
+
+function details(id){
+
+ const car=cars.find(item=>item.id===id);
+
+ if(!car) return;
+
+ document.getElementById("modalTitle").textContent=car.name;
+
+ document.getElementById("modalSubtitle").textContent=
+  car.description;
+
+ document.getElementById("specList").innerHTML=
+  car.specs.map(spec=>`
+   <div class="spec-row">
+    <span>${spec[0]}</span>
+    <strong>${spec[1]}</strong>
+   </div>
+  `).join("");
+
+ document.getElementById("modalNote").textContent=car.note;
+
+ const source=document.getElementById("sourceLink");
+ source.href=car.source;
+
+ document.getElementById("detailsModal").classList.add("show");
 }
 
-document.getElementById("detailsModal").addEventListener("click", function(event) {
-  if (event.target === this) {
-    closeDetails();
-  }
+/* CLOSE DETAILS */
+
+function closeDetails(){
+ document.getElementById("detailsModal").classList.remove("show");
+}
+
+document.getElementById("detailsModal")
+.addEventListener("click",event=>{
+ if(event.target===event.currentTarget){
+  closeDetails();
+ }
 });
 
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closeDetails();
-  }
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeDetails();
+ }
 });
+
+/* INITIAL WEBSITE LOAD */
+
+renderCars();
+
 </script>
 
 </body>
