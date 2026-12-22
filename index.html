@@ -1,523 +1,99 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>WheelZen Cars | Luxury Automotive</title>
-<meta name="description" content="Explore luxury cars, SUVs, electric vehicles and verified manufacturer specifications at WheelZen Cars.">
-
+<title>WheelZen Cars | Drive the Future</title>
+<meta name="description" content="Explore luxury cars, electric vehicles and Pakistan-market hybrids with WheelZen Cars.">
 <style>
-:root {
-  --gold:#e7bd59;
-  --black:#090909;
-  --panel:#171717;
-  --white:#f5f5f5;
-  --muted:#aaa;
-}
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  background:var(--black);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
-}
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:20px 7%;
-  border-bottom:1px solid #292929;
-  position:sticky;
-  top:0;
-  background:rgba(9,9,9,.97);
-  z-index:10;
-}
-.logo {font-size:23px;font-weight:bold}
-.logo span,h1 span,h2 span {color:var(--gold)}
-nav {display:flex;gap:22px}
-nav a {
-  color:white;
-  text-decoration:none;
-  font-size:14px;
-}
-nav a:hover {color:var(--gold)}
-
-.hero {
-  min-height:520px;
-  display:flex;
-  align-items:center;
-  padding:70px 8%;
-  background:
-    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.3)),
-    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800")
-    center/cover;
-}
-.hero-content {max-width:600px}
-.tag {
-  color:var(--gold);
-  letter-spacing:4px;
-  font-size:12px;
-}
-h1 {
-  font-size:clamp(42px,7vw,76px);
-  line-height:1.08;
-  margin:20px 0;
-}
-.hero p {color:#ddd;max-width:470px}
-.btn {
-  display:inline-block;
-  background:var(--gold);
-  color:#111;
-  padding:13px 24px;
-  text-decoration:none;
-  font-weight:bold;
-  border:0;
-  cursor:pointer;
-  margin-top:20px;
-  border-radius:3px;
-}
-section {padding:75px 8%}
-.section-heading {margin-bottom:30px}
-.section-heading h2 {font-size:34px}
-.section-heading p {color:var(--muted)}
-
-.search {
-  width:100%;
-  max-width:350px;
-  margin-bottom:25px;
-  background:#191919;
-  border:1px solid #444;
-  color:white;
-  padding:13px;
-  border-radius:3px;
-}
-.filters {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:25px;
-}
-.filters button {
-  background:#191919;
-  border:1px solid #444;
-  color:white;
-  padding:12px 16px;
-  border-radius:3px;
-  cursor:pointer;
-}
-.filters button.active,
-.filters button:hover {
-  background:var(--gold);
-  color:#111;
-}
-.car-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:22px;
-}
-.car-card {
-  background:var(--panel);
-  border:1px solid #292929;
-  overflow:hidden;
-  border-radius:5px;
-}
-.car-card img {
-  width:100%;
-  height:190px;
-  object-fit:cover;
-  display:block;
-}
-.car-info {padding:20px}
-.car-info h3 {font-size:19px}
-.car-info p {
-  color:var(--muted);
-  font-size:13px;
-  margin:8px 0;
-}
-.car-info strong {color:var(--gold)}
-.car-info button {
-  width:100%;
-  padding:12px;
-  margin-top:15px;
-  background:transparent;
-  border:1px solid var(--gold);
-  color:var(--gold);
-  cursor:pointer;
-  font-weight:bold;
-}
-.car-info button:hover {
-  background:var(--gold);
-  color:black;
-}
-
-.features {
-  background:#121212;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:20px;
-}
-.feature {
-  border:1px solid #333;
-  padding:25px;
-}
-.feature h3 {color:var(--gold);margin-bottom:8px}
-.feature p {color:var(--muted);font-size:14px}
-.about {max-width:750px}
-.about p {color:#bbb;margin-top:15px}
-.contact {background:#121212;text-align:center}
-footer {
-  padding:25px 8%;
-  text-align:center;
-  color:#888;
-  font-size:13px;
-  border-top:1px solid #333;
-}
-footer span {color:var(--gold)}
-
-/* DETAILS WINDOW */
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.88);
-  z-index:100;
-  justify-content:center;
-  align-items:center;
-  padding:16px;
-}
-.modal.show {display:flex}
-.modal-content {
-  background:#181818;
-  border:1px solid var(--gold);
-  border-radius:9px;
-  padding:27px;
-  width:100%;
-  max-width:520px;
-  max-height:85vh;
-  overflow-y:auto;
-  position:relative;
-}
-.close {
-  position:absolute;
-  top:10px;
-  right:17px;
-  background:none;
-  border:0;
-  color:white;
-  font-size:30px;
-  cursor:pointer;
-}
-.modal-content h2 {
-  color:var(--gold);
-  font-size:27px;
-  margin:12px 35px 8px 0;
-}
-.modal-subtitle {color:#aaa;margin-bottom:20px}
-.spec-list {
-  margin:15px 0;
-}
-.spec-row {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:11px 0;
-  border-bottom:1px solid #333;
-  font-size:14px;
-}
-.spec-row span:first-child {color:#aaa}
-.spec-row strong {
-  text-align:right;
-  color:white;
-}
-.modal-note {
-  color:#999;
-  font-size:12px;
-  margin-top:17px;
-}
-.source-link {
-  display:inline-block;
-  margin-top:17px;
-  color:var(--gold);
-  text-decoration:none;
-  border-bottom:1px solid var(--gold);
-  font-size:14px;
-}
-.no-results {
-  display:none;
-  color:#aaa;
-  padding:25px 0;
-}
-
-@media(max-width:650px) {
-  header {
-    flex-direction:column;
-    gap:12px;
-  }
-  nav {
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:13px;
-  }
-  .hero {min-height:450px}
-  section {padding:55px 6%}
-  .spec-row {font-size:13px}
-}
+:root{--gold:#e7bd59;--black:#090909;--panel:#171717;--white:#f5f5f5;--muted:#aaa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #292929;position:sticky;top:0;background:rgba(9,9,9,.97);z-index:10}
+.logo{font-size:23px;font-weight:bold}.logo span,h1 span,h2 span{color:var(--gold)}
+nav{display:flex;gap:22px}nav a{color:white;text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}
+.hero{min-height:520px;display:flex;align-items:center;padding:70px 8%;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.3)),url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800") center/cover}
+.hero-content{max-width:600px}.tag{color:var(--gold);letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.08;margin:20px 0}.hero p{color:#ddd;max-width:470px}
+.btn{display:inline-block;background:var(--gold);color:#111;padding:13px 24px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;margin-top:20px;border-radius:3px}
+section{padding:75px 8%}.section-heading{margin-bottom:30px}.section-heading h2{font-size:34px}.section-heading p{color:var(--muted)}
+.search{width:100%;max-width:350px;margin-bottom:25px;background:#191919;border:1px solid #444;color:white;padding:13px;border-radius:3px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filters button{background:#191919;border:1px solid #444;color:white;padding:12px 16px;border-radius:3px;cursor:pointer}
+.filters button.active,.filters button:hover{background:var(--gold);color:#111}
+.car-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.car-card{background:var(--panel);border:1px solid #292929;overflow:hidden;border-radius:5px}
+.car-card img{width:100%;height:190px;object-fit:cover;display:block;background:#222}
+.car-info{padding:20px}.car-info h3{font-size:19px}.car-info p{color:var(--muted);font-size:13px;margin:8px 0}
+.car-info strong{color:var(--gold);font-size:13px}.car-info button{width:100%;padding:12px;margin-top:15px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer;font-weight:bold}
+.car-info button:hover{background:var(--gold);color:black}
+.features{background:#121212;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.feature{border:1px solid #333;padding:25px}.feature h3{color:var(--gold);margin-bottom:8px}.feature p{color:var(--muted);font-size:14px}
+.about{max-width:750px}.about p{color:#bbb;margin-top:15px}.contact{background:#121212;text-align:center}
+footer{padding:25px 8%;text-align:center;color:#888;font-size:13px;border-top:1px solid #333}footer span{color:var(--gold)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;justify-content:center;align-items:center;padding:16px}
+.modal.show{display:flex}.modal-content{background:#181818;border:1px solid var(--gold);border-radius:9px;padding:27px;width:100%;max-width:540px;max-height:88vh;overflow-y:auto;position:relative}
+.close{position:absolute;top:10px;right:17px;background:none;border:0;color:white;font-size:30px;cursor:pointer}
+.modal-content h2{color:var(--gold);font-size:27px;margin:12px 35px 8px 0}.modal-subtitle{color:#aaa;margin-bottom:18px}
+.spec-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #333;font-size:14px}
+.spec-row span:first-child{color:#aaa}.spec-row strong{text-align:right;color:white}
+.modal-note{color:#aaa;font-size:12px;margin-top:17px}.source-link{display:inline-block;margin-top:17px;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);font-size:14px}
+.no-results{display:none;color:#aaa;padding:25px 0}
+.status{display:inline-block;border:1px solid #94772f;color:var(--gold);padding:3px 8px;border-radius:20px;font-size:11px;margin-top:8px}
+@media(max-width:650px){header{flex-direction:column;gap:12px}nav{flex-wrap:wrap;justify-content:center;gap:13px}.hero{min-height:450px}section{padding:55px 6%}.spec-row{font-size:13px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">WHEELZEN <span>CARS</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#cars">Cars</a>
-    <a href="#markets">Markets</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+ <div class="logo">WHEELZEN <span>CARS</span></div>
+ <nav><a href="#home">Home</a><a href="#cars">Cars</a><a href="#markets">Markets</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
-
 <main>
-
 <section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">WELCOME TO WHEELZEN</div>
-    <h1>DRIVE THE <span>FUTURE.</span></h1>
-    <p>
-      Discover luxury, performance and innovation.
-      Explore the automotive world with WheelZen Cars.
-    </p>
-    <a class="btn" href="#cars">EXPLORE CARS</a>
-  </div>
+ <div class="hero-content"><div class="tag">WELCOME TO WHEELZEN</div><h1>DRIVE THE <span>FUTURE.</span></h1>
+ <p>Discover luxury, performance and innovation. Explore the automotive world with WheelZen Cars.</p>
+ <a class="btn" href="#cars">EXPLORE CARS</a></div>
 </section>
-
 <section id="cars">
-  <div class="section-heading">
-    <div class="tag">OUR COLLECTION</div>
-    <h2>Explore <span>Cars</span></h2>
-    <p>Explore vehicles and their manufacturer specifications.</p>
-  </div>
-
-  <input class="search" id="search"
-    placeholder="Search your favourite car...">
-
-  <div class="filters">
-    <button class="active" data-filter="All">All Cars</button>
-    <button data-filter="Luxury">Luxury</button>
-    <button data-filter="SUV">SUV</button>
-    <button data-filter="Electric">Electric</button>
-    <button data-filter="Sports">Sports</button>
-  </div>
-
-  <div class="car-grid" id="carGrid"></div>
-  <p class="no-results" id="noResults">No matching cars found.</p>
+ <div class="section-heading"><div class="tag">OUR COLLECTION</div><h2>Explore <span>Cars</span></h2><p>Explore vehicles and manufacturer specifications.</p></div>
+ <input class="search" id="search" placeholder="Search your favourite car..." aria-label="Search cars">
+ <div class="filters">
+  <button class="active" data-filter="All">All Cars</button><button data-filter="Luxury">Luxury</button><button data-filter="SUV">SUV</button><button data-filter="Electric">Electric</button><button data-filter="Sports">Sports</button><button data-filter="Hybrid">Hybrid</button>
+ </div>
+ <div class="car-grid" id="carGrid"></div><p class="no-results" id="noResults">No matching cars found.</p>
 </section>
-
 <section class="features" id="markets">
-  <div class="feature">
-    <h3>Pakistan Market</h3>
-    <p>Explore vehicles available in Pakistan.</p>
-  </div>
-  <div class="feature">
-    <h3>Global Market</h3>
-    <p>Discover international automotive models.</p>
-  </div>
-  <div class="feature">
-    <h3>Electric Cars</h3>
-    <p>Explore modern electric vehicle technology.</p>
-  </div>
-  <div class="feature">
-    <h3>Car Specifications</h3>
-    <p>Find manufacturer-published vehicle information.</p>
-  </div>
+ <div class="feature"><h3>Pakistan Market</h3><p>Explore vehicles available in Pakistan.</p></div>
+ <div class="feature"><h3>Global Market</h3><p>Discover international automotive models.</p></div>
+ <div class="feature"><h3>Electric Cars</h3><p>Explore modern electric vehicle technology.</p></div>
+ <div class="feature"><h3>Verified Specifications</h3><p>Find manufacturer-published vehicle information.</p></div>
 </section>
-
-<section id="about">
-  <div class="about">
-    <div class="tag">OUR STORY</div>
-    <h2>About <span>WheelZen Cars</span></h2>
-    <p>
-      WheelZen Cars is an automotive platform created
-      for people who love cars. Our goal is to bring
-      luxury vehicles, technology, specifications and
-      automotive information together in one place.
-    </p>
-    <p>
-      From Pakistan to the global automotive market,
-      discover the future of driving with us.
-    </p>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="tag">GET IN TOUCH</div>
-  <h2>Welcome to <span>WheelZen</span></h2>
-  <p>Have a question or suggestion? Contact us.</p>
-  <a class="btn" href="mailto:YOUR_EMAIL@example.com">
-    CONTACT US
-  </a>
-</section>
-
+<section id="about"><div class="about"><div class="tag">OUR STORY</div><h2>About <span>WheelZen Cars</span></h2>
+ <p>WheelZen Cars is an automotive platform created for people who love cars. Our goal is to bring vehicles, technology, specifications and automotive information together in one place.</p>
+ <p>From Pakistan to the global automotive market, discover the future of driving with us.</p></div></section>
+<section class="contact" id="contact"><div class="tag">GET IN TOUCH</div><h2>Welcome to <span>WheelZen</span></h2><p>Have a question or suggestion? Contact us.</p>
+ <a class="btn" href="mailto:YOUR_EMAIL@example.com">CONTACT US</a></section>
 </main>
-
-<!-- DETAILS POPUP -->
-<div class="modal" id="detailsModal">
-  <div class="modal-content">
-    <button class="close" onclick="closeDetails()" aria-label="Close">&times;</button>
-    <div class="tag">WHEELZEN VERIFIED SPECS</div>
-    <h2 id="modalTitle"></h2>
-    <p class="modal-subtitle" id="modalSubtitle"></p>
-    <div class="spec-list" id="specList"></div>
-    <p class="modal-note" id="modalNote"></p>
-    <a class="source-link" id="sourceLink"
-       href="#" target="_blank" rel="noopener">
-       View manufacturer source ↗
-    </a>
-    <br>
-    <button class="btn" onclick="closeDetails()">CLOSE</button>
-  </div>
+<div class="modal" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-content"><button class="close" onclick="closeDetails()" aria-label="Close">&times;</button>
+ <div class="tag">WHEELZEN VEHICLE DETAILS</div><h2 id="modalTitle"></h2><p class="modal-subtitle" id="modalSubtitle"></p>
+ <div id="modalStatus"></div><div id="specList"></div><p class="modal-note" id="modalNote"></p>
+ <a class="source-link" id="sourceLink" href="#" target="_blank" rel="noopener noreferrer">View manufacturer / reference source ↗</a><br>
+ <button class="btn" onclick="closeDetails()">CLOSE</button></div>
 </div>
-
-<footer>
-  © 2026 <span>WheelZen Cars</span> |
-  Drive the Future. All rights reserved.
-</footer>
-
+<footer>© 2026 <span>WheelZen Cars</span> | Drive the Future. All rights reserved.</footer>
 <script>
-
-/* VEHICLE DATABASE */
-
 const cars = [
-
-{
- id:"porsche",
- name:"Porsche 911 Carrera",
- category:"Sports",
- type:"Luxury Sports Car",
- image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800",
- description:"Porsche 911 Carrera - US specification.",
- specs:[
-  ["Engine","2,981 cc flat-six"],
-  ["Power","388 hp"],
-  ["Torque","331 lb-ft"],
-  ["0-60 mph","3.9 seconds"],
-  ["Top track speed","183 mph"],
-  ["Transmission","8-speed PDK"],
-  ["Drive","Rear-wheel drive"]
- ],
- note:"Manufacturer figures for the cited US Carrera specification. Equipment and performance vary by version.",
- source:"https://www.porsche.com/usa/models/911/carrera-models/911-carrera/"
-},
-
-{
- id:"bmw",
- name:"BMW 530i (5 Series)",
- category:"Luxury",
- type:"Luxury Executive Sedan",
- image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800",
- description:"BMW 530i Sedan - US specification.",
- specs:[
-  ["Engine","2.0L turbocharged inline-four"],
-  ["Power","255 hp"],
-  ["Torque","295 lb-ft"],
-  ["0-60 mph","5.9 seconds"],
-  ["Transmission","8-speed automatic"],
-  ["Drive","Rear-wheel drive"],
-  ["Seating","5 passengers"]
- ],
- note:"Figures are for the US BMW 530i specification. Other 5 Series variants have different specifications.",
- source:"https://www.bmwusa.com/vehicles/5-series/sedan/bmw-5-series-sedan-technical-data.html"
-},
-
-{
- id:"mercedes",
- name:"Mercedes-Benz G 550",
- category:"SUV",
- type:"Luxury Off-road SUV",
- image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
- description:"2026 Mercedes-Benz G 550 - US specification.",
- specs:[
-  ["Engine","3.0L turbo inline-six with hybrid assist"],
-  ["Power","443 hp"],
-  ["Torque","413 lb-ft"],
-  ["0-60 mph","5.3 seconds"],
-  ["Transmission","9G-TRONIC 9-speed"],
-  ["Drive","Permanent AWD with 2-speed transfer case"],
-  ["Seating","5 passengers"],
-  ["Cargo capacity","37.4 cu ft"]
- ],
- note:"Specifications refer to the US-market G 550. Other G-Class versions may differ.",
- source:"https://www.mbusa.com/en/vehicles/model/g-class/suv/g550w4"
-},
-
-{
- id:"tesla",
- name:"Tesla Model 3 RWD",
- category:"Electric",
- type:"Electric Sedan",
- image:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800",
- description:"Tesla Model 3 Rear-Wheel Drive.",
- specs:[
-  ["Powertrain","Fully electric"],
-  ["EPA estimated range","321 miles"],
-  ["0-60 mph","5.8 seconds"],
-  ["Drive","Rear-wheel drive"],
-  ["Seating","5 passengers"],
-  ["Cargo capacity","24 cu ft"],
-  ["Maximum charging power","225 kW"]
- ],
- note:"Tesla's published US-market figures. EPA range and equipment depend on model configuration.",
- source:"https://www.tesla.com/model3/3"
-},
-
-{
- id:"toyota",
- name:"Toyota Land Cruiser 2025",
- category:"SUV",
- type:"Hybrid Off-road SUV",
- image:"https://images.unsplash.com/photo-1517783999520-f068d7431a60?w=800",
- description:"2025 Toyota Land Cruiser - US-market 250 Series.",
- specs:[
-  ["Engine","2.4L turbocharged hybrid"],
-  ["Combined power","326 hp"],
-  ["Torque","465 lb-ft"],
-  ["Transmission","8-speed automatic"],
-  ["Drive","Full-time 4WD"],
-  ["Differentials","Center and rear locking"],
-  ["Powertrain","i-FORCE MAX hybrid"]
- ],
- note:"2025 US-market Land Cruiser specifications. This is not a confirmed Pakistan-market trim.",
- source:"https://pressroom.toyota.com/the-capable-toyota-land-cruiser-adventures-into-2025/"
-},
-
-{
- id:"ferrari",
- name:"Ferrari 296 GTB",
- category:"Sports",
- type:"Plug-in Hybrid Sports Car",
- image:"https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=800",
- description:"Ferrari 296 GTB plug-in hybrid.",
- specs:[
-  ["Engine","2,992 cc 120-degree V6 twin-turbo"],
-  ["Combined power","830 cv"],
-  ["Engine power","663 cv"],
-  ["Maximum torque","740 Nm"],
-  ["0-100 km/h","2.9 seconds"],
-  ["Maximum speed","Over 330 km/h"],
-  ["Transmission","8-speed F1 DCT"],
-  ["Battery capacity","7.45 kWh"]
- ],
- note:"Ferrari manufacturer technical figures. Combined output and engine-only output are different measurements.",
- source:"https://www.ferrari.com/content/dam/ferrari-fcom/news/corporate/2025/10/pdf/CS_Ferrari_SC40_gbr.pdf"
-}
-
+{id:"porsche",name:"Porsche 911 Carrera",category:"Sports",type:"Luxury Sports Car",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800",description:"Porsche 911 Carrera — US-market specification.",specs:[["Engine","3.0L twin-turbo flat-six"],["Power","388 hp"],["Torque","331 lb-ft"],["0–60 mph","3.9 seconds"],["Transmission","8-speed PDK"],["Drive","Rear-wheel drive"]],note:"Figures apply to the cited US Carrera version. Equipment and performance vary by model year and configuration.",source:"https://www.porsche.com/usa/models/911/carrera-models/911-carrera/"},
+{id:"bmw",name:"BMW 530i (5 Series)",category:"Luxury",type:"Luxury Executive Sedan",image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800",description:"BMW 530i Sedan — US-market specification.",specs:[["Engine","2.0L turbocharged inline-four"],["Power","255 hp"],["Torque","295 lb-ft"],["0–60 mph","5.9 seconds"],["Transmission","8-speed automatic"],["Drive","Rear-wheel drive"]],note:"Figures are for the US BMW 530i specification. Other 5 Series versions differ.",source:"https://www.bmwusa.com/vehicles/5-series/sedan/bmw-5-series-sedan-technical-data.html"},
+{id:"mercedes",name:"Mercedes-Benz G 550",category:"SUV",type:"Luxury Off-road SUV",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",description:"Mercedes-Benz G 550 — US-market specification.",specs:[["Engine","3.0L turbo inline-six with hybrid assist"],["Power","443 hp"],["Torque","413 lb-ft"],["0–60 mph","5.3 seconds"],["Transmission","9-speed automatic"],["Drive","4MATIC all-wheel drive"]],note:"Figures refer to the US-market G 550. Other G-Class versions may differ.",source:"https://www.mbusa.com/en/vehicles/model/g-class/suv/g550w4"},
+{id:"tesla3",name:"Tesla Model 3 RWD",category:"Electric",type:"Electric Sedan",image:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800",description:"Tesla Model 3 Rear-Wheel Drive.",specs:[["Powertrain","Fully electric"],["EPA estimated range","321 miles"],["0–60 mph","5.8 seconds"],["Drive","Rear-wheel drive"],["Seating","5 passengers"]],note:"Published US-market figures. Range and equipment depend on configuration and model year.",source:"https://www.tesla.com/model3"},
+{id:"toyota",name:"Toyota Land Cruiser 2025",category:"SUV",type:"Hybrid Off-road SUV",image:"https://images.unsplash.com/photo-1517783999520-f068d7431a60?w=800",description:"2025 Toyota Land Cruiser — US-market 250 Series.",specs:[["Engine","2.4L turbocharged hybrid"],["Combined power","326 hp"],["Torque","465 lb-ft"],["Transmission","8-speed automatic"],["Drive","Full-time 4WD"]],note:"2025 US-market specifications. This is not a confirmed Pakistan-market trim.",source:"https://pressroom.toyota.com/the-capable-toyota-land-cruiser-adventures-into-2025/"},
+{id:"ferrari",name:"Ferrari 296 GTB",category:"Sports",type:"Plug-in Hybrid Sports Car",image:"https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=800",description:"Ferrari 296 GTB plug-in hybrid.",specs:[["Engine","2,992 cc twin-turbo V6"],["Combined power","830 cv"],["Maximum torque","740 Nm"],["0–100 km/h","2.9 seconds"],["Transmission","8-speed F1 DCT"]],note:"Ferrari manufacturer technical figures. Combined output and engine-only output are different measurements.",source:"https://www.ferrari.com/en-EN/auto/296-gtb"},
+{id:"roadster",name:"Tesla Roadster (New Generation)",category:"Electric",type:"Electric Two-seat Sports Car",image:"https://img.youtube.com/vi/cvKIR-c1SsU/maxresdefault.jpg",description:"Next-generation Tesla Roadster — development vehicle shown by Tesla in October 2026.",status:"Development / pre-production — production planned for 2028",specs:[["Powertrain","Fully electric"],["Seating","Two seats (Performance version)"],["0–60 mph","Tesla-stated: under 1 second"],["Top speed","Tesla-stated: over 230 mph"],["Range","Tesla-stated: over 300 miles"],["Technology","Active aero, multi-mode suction system and cold-gas thrusters"],["Production status","Tesla lists Roadster in design development"]],note:"Performance figures are Tesla claims for the announced vehicle, not independently certified production-car results. Final customer specifications, availability and price are not confirmed. Production is planned for 2028; dates can change.",source:"https://www.tesla.com/roadster"},
+{id:"mghs",name:"All-New MG HS Super Hybrid PHEV",category:"Hybrid",type:"Pakistan-market Plug-in Hybrid SUV",image:"https://mgmotors.com.pk/assets/hs-pugin/Exterior.webp",description:"All-New MG HS Super Hybrid — official Pakistan-market PHEV specification.",status:"Pakistan-market model — externally chargeable plug-in hybrid",specs:[["Engine","1,496 cc turbo petrol"],["Maximum engine power","105 kW"],["Maximum engine torque","230 Nm"],["Traction motor power","154 kW"],["Traction motor torque","340 Nm"],["Combined power","220 kW nominal"],["Combined torque","350 Nm nominal"],["Battery capacity","24.7 kWh"],["Electric range","Up to 135 km (NEDC)"],["Charging connector","Type 2"],["Estimated 7 kW charge time","About 4 hours"],["Estimated portable charger time","About 7.5 hours"],["Fuel tank","55 litres"],["Drive","Front-wheel drive"],["Transmission","Hybrid transmission"],["Dimensions (L × W × H)","4,670 × 1,890 × 1,663 mm"],["Wheelbase","2,765 mm"],["Ground clearance","176 mm"]],note:"Specifications transcribed from MG Motor Pakistan's Super Hybrid brochure. Electric range is the NEDC test figure, not a guaranteed real-world range. Charging times are estimates stated by MG and depend on charger and conditions. Combined power is listed as nominal in the brochure.",source:"https://mgmotors.com.pk/assets/brochure/Super-Hybrid-Updated.pdf"}
 ];
-
-/* DISPLAY VEHICLE CARDS */
 
 const carGrid=document.getElementById("carGrid");
 const search=document.getElementById("search");
@@ -525,104 +101,42 @@ const buttons=document.querySelectorAll(".filters button");
 let selected="All";
 
 function renderCars(){
-
  const term=search.value.toLowerCase();
-
  const filtered=cars.filter(car=>{
-  const categoryMatch=
-   selected==="All" || car.category===selected;
-
-  const searchMatch=
-   (car.name+" "+car.type+" "+car.category)
-   .toLowerCase().includes(term);
-
+  const categoryMatch=selected==="All" || car.category===selected;
+  const searchMatch=(car.name+" "+car.type+" "+car.category).toLowerCase().includes(term);
   return categoryMatch && searchMatch;
  });
-
  carGrid.innerHTML=filtered.map(car=>`
   <article class="car-card">
-   <img src="${car.image}" alt="${car.name}" loading="lazy">
-   <div class="car-info">
-    <h3>${car.name}</h3>
-    <p>${car.type}</p>
-    <strong>Price: Not listed</strong>
-    <button onclick="details('${car.id}')">
-      VIEW DETAILS
-    </button>
-   </div>
-  </article>
- `).join("");
-
- document.getElementById("noResults").style.display=
-  filtered.length ? "none" : "block";
+   <img src="${car.image}" alt="${car.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x500/171717/e7bd59?text=WheelZen+Cars'">
+   <div class="car-info"><h3>${car.name}</h3><p>${car.type}</p>
+   ${car.status?`<span class="status">${car.status}</span>`:""}
+   <p><strong>Price: Not listed</strong></p>
+   <button type="button" onclick="details('${car.id}')">VIEW DETAILS</button></div>
+  </article>`).join("");
+ document.getElementById("noResults").style.display=filtered.length?"none":"block";
 }
-
-/* FILTER BUTTONS */
-
-buttons.forEach(button=>{
- button.addEventListener("click",()=>{
-  buttons.forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  selected=button.dataset.filter;
-  renderCars();
- });
-});
-
+buttons.forEach(button=>button.addEventListener("click",()=>{
+ buttons.forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");selected=button.dataset.filter;renderCars();
+}));
 search.addEventListener("input",renderCars);
 
-/* OPEN VEHICLE DETAILS */
-
 function details(id){
-
- const car=cars.find(item=>item.id===id);
-
- if(!car) return;
-
+ const car=cars.find(item=>item.id===id);if(!car)return;
  document.getElementById("modalTitle").textContent=car.name;
-
- document.getElementById("modalSubtitle").textContent=
-  car.description;
-
- document.getElementById("specList").innerHTML=
-  car.specs.map(spec=>`
-   <div class="spec-row">
-    <span>${spec[0]}</span>
-    <strong>${spec[1]}</strong>
-   </div>
-  `).join("");
-
+ document.getElementById("modalSubtitle").textContent=car.description;
+ document.getElementById("modalStatus").innerHTML=car.status?`<span class="status">${car.status}</span>`:"";
+ document.getElementById("specList").innerHTML=car.specs.map(spec=>`<div class="spec-row"><span>${spec[0]}</span><strong>${spec[1]}</strong></div>`).join("");
  document.getElementById("modalNote").textContent=car.note;
-
- const source=document.getElementById("sourceLink");
- source.href=car.source;
-
+ document.getElementById("sourceLink").href=car.source;
  document.getElementById("detailsModal").classList.add("show");
 }
-
-/* CLOSE DETAILS */
-
-function closeDetails(){
- document.getElementById("detailsModal").classList.remove("show");
-}
-
-document.getElementById("detailsModal")
-.addEventListener("click",event=>{
- if(event.target===event.currentTarget){
-  closeDetails();
- }
-});
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape"){
-  closeDetails();
- }
-});
-
-/* INITIAL WEBSITE LOAD */
-
+function closeDetails(){document.getElementById("detailsModal").classList.remove("show")}
+document.getElementById("detailsModal").addEventListener("click",event=>{if(event.target===event.currentTarget)closeDetails()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDetails()});
 renderCars();
-
 </script>
-
 </body>
 </html>
