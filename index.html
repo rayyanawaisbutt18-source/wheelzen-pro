@@ -5,17 +5,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WheelZen Cars | Drive the Future</title>
-<meta name="description" content="Explore luxury cars, electric vehicles and the latest automotive market updates with WheelZen Cars.">
+<meta name="description" content="Discover luxury cars, SUVs, electric vehicles and automotive information with WheelZen Cars.">
 
 <style>
 :root {
-  --gold: #E7BD59;
+  --gold: #e7bd59;
   --black: #090909;
   --panel: #151515;
-  --white: #F5F5F5;
+  --white: #f5f5f5;
   --muted: #aaa;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 html { scroll-behavior: smooth; }
 body {
   background: var(--black);
@@ -31,28 +35,51 @@ header {
   border-bottom: 1px solid #292929;
   position: sticky;
   top: 0;
-  background: rgba(9,9,9,.96);
+  background: rgba(9,9,9,.97);
   z-index: 10;
 }
-.logo { font-size: 23px; font-weight: bold; }
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
 .logo span { color: var(--gold); }
-nav { display: flex; gap: 22px; }
-nav a { color: white; text-decoration: none; font-size: 14px; }
+nav {
+  display: flex;
+  gap: 22px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
 nav a:hover { color: var(--gold); }
+
 .hero {
   min-height: 520px;
   display: flex;
   align-items: center;
   padding: 70px 8%;
   background:
-  linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.25)),
-  url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800") center/cover;
+    linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.25)),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800")
+    center/cover;
 }
 .hero-content { max-width: 600px; }
-.tag { color: var(--gold); letter-spacing: 4px; font-size: 12px; }
-h1 { font-size: clamp(42px,7vw,76px); line-height: 1.08; margin: 20px 0; }
+.tag {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+h1 {
+  font-size: clamp(42px,7vw,76px);
+  line-height: 1.08;
+  margin: 20px 0;
+}
 h1 span, h2 span { color: var(--gold); }
-.hero p { color: #ddd; max-width: 470px; }
+.hero p {
+  color: #ddd;
+  max-width: 470px;
+}
 .btn {
   display: inline-block;
   background: var(--gold);
@@ -69,25 +96,36 @@ section { padding: 75px 8%; }
 .section-heading { margin-bottom: 30px; }
 .section-heading h2 { font-size: 34px; }
 .section-heading p { color: var(--muted); }
-.filters {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+
+.search {
+  width: 100%;
+  max-width: 350px;
   margin-bottom: 25px;
-}
-.filters button, .search {
   background: #191919;
   border: 1px solid #444;
   color: white;
   padding: 12px 16px;
   border-radius: 3px;
 }
-.filters button { cursor: pointer; }
-.filters button.active, .filters button:hover {
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+.filters button {
+  background: #191919;
+  border: 1px solid #444;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.filters button.active,
+.filters button:hover {
   background: var(--gold);
   color: #111;
 }
-.search { width: 100%; max-width: 350px; margin-bottom: 25px; }
 .car-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
@@ -106,7 +144,11 @@ section { padding: 75px 8%; }
 }
 .car-info { padding: 20px; }
 .car-info h3 { font-size: 19px; }
-.car-info p { color: var(--muted); font-size: 13px; margin: 8px 0; }
+.car-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 8px 0;
+}
 .car-info strong { color: var(--gold); }
 .car-info button {
   width: 100%;
@@ -117,7 +159,11 @@ section { padding: 75px 8%; }
   color: var(--gold);
   cursor: pointer;
 }
-.car-info button:hover { background: var(--gold); color: black; }
+.car-info button:hover {
+  background: var(--gold);
+  color: black;
+}
+
 .features {
   background: #121212;
   display: grid;
@@ -128,11 +174,23 @@ section { padding: 75px 8%; }
   border: 1px solid #333;
   padding: 25px;
 }
-.feature h3 { color: var(--gold); margin-bottom: 8px; }
-.feature p { color: var(--muted); font-size: 14px; }
+.feature h3 {
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.feature p {
+  color: var(--muted);
+  font-size: 14px;
+}
 .about { max-width: 750px; }
-.about p { color: #bbb; margin-top: 15px; }
-.contact { background: #121212; text-align: center; }
+.about p {
+  color: #bbb;
+  margin-top: 15px;
+}
+.contact {
+  background: #121212;
+  text-align: center;
+}
 footer {
   padding: 25px 8%;
   text-align: center;
@@ -141,9 +199,57 @@ footer {
   border-top: 1px solid #333;
 }
 footer span { color: var(--gold); }
+
+/* Details popup */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.modal.show { display: flex; }
+.modal-content {
+  background: #181818;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+}
+.modal-content h2 {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+.modal-content p {
+  color: #ccc;
+  margin: 10px 0;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
 @media(max-width:650px) {
-  header { flex-direction: column; gap: 12px; }
-  nav { flex-wrap: wrap; justify-content: center; gap: 13px; }
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 13px;
+  }
   .hero { min-height: 450px; }
   section { padding: 55px 6%; }
 }
@@ -164,12 +270,15 @@ footer span { color: var(--gold); }
 </header>
 
 <main>
+
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="tag">WELCOME TO WHEELZEN</div>
     <h1>DRIVE THE <span>FUTURE.</span></h1>
-    <p>Discover luxury, performance and innovation.
-       Explore the automotive world with WheelZen Cars.</p>
+    <p>
+      Discover luxury, performance and innovation.
+      Explore the automotive world with WheelZen Cars.
+    </p>
     <a class="btn" href="#cars">EXPLORE CARS</a>
   </div>
 </section>
@@ -195,62 +304,62 @@ footer span { color: var(--gold); }
   <div class="car-grid" id="carGrid">
 
     <article class="car-card" data-category="Luxury">
-      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700" alt="Porsche sports car">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700" alt="Porsche">
       <div class="car-info">
         <h3>Porsche 911</h3>
         <p>Luxury • Sports Car</p>
         <strong>Price: Check latest price</strong>
-        <button onclick="details('Porsche 911')">View Details</button>
+        <button onclick="details('Porsche 911','Luxury sports car')">View Details</button>
       </div>
     </article>
 
     <article class="car-card" data-category="Luxury">
-      <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700" alt="BMW car">
+      <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700" alt="BMW">
       <div class="car-info">
         <h3>BMW 5 Series</h3>
         <p>Luxury • Sedan</p>
         <strong>Price: Check latest price</strong>
-        <button onclick="details('BMW 5 Series')">View Details</button>
+        <button onclick="details('BMW 5 Series','Luxury executive sedan')">View Details</button>
       </div>
     </article>
 
     <article class="car-card" data-category="SUV">
-      <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700" alt="Luxury SUV">
+      <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700" alt="Mercedes SUV">
       <div class="car-info">
         <h3>Mercedes-Benz G-Class</h3>
         <p>Luxury • SUV</p>
         <strong>Price: Check latest price</strong>
-        <button onclick="details('Mercedes-Benz G-Class')">View Details</button>
+        <button onclick="details('Mercedes-Benz G-Class','Luxury off-road SUV')">View Details</button>
       </div>
     </article>
 
     <article class="car-card" data-category="Electric">
-      <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700" alt="Electric car">
+      <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700" alt="Tesla">
       <div class="car-info">
         <h3>Tesla Model 3</h3>
         <p>Electric • Sedan</p>
         <strong>Price: Check latest price</strong>
-        <button onclick="details('Tesla Model 3')">View Details</button>
+        <button onclick="details('Tesla Model 3','Fully electric sedan')">View Details</button>
       </div>
     </article>
 
     <article class="car-card" data-category="SUV">
-      <img src="https://images.unsplash.com/photo-1517783999520-f068d7431a60?w=700" alt="SUV vehicle">
+      <img src="https://images.unsplash.com/photo-1517783999520-f068d7431a60?w=700" alt="SUV">
       <div class="car-info">
         <h3>Toyota Land Cruiser</h3>
         <p>SUV • Off-road</p>
         <strong>Price: Check latest price</strong>
-        <button onclick="details('Toyota Land Cruiser')">View Details</button>
+        <button onclick="details('Toyota Land Cruiser','Luxury off-road SUV')">View Details</button>
       </div>
     </article>
 
     <article class="car-card" data-category="Sports">
-      <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=700" alt="Sports car">
+      <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=700" alt="Ferrari">
       <div class="car-info">
         <h3>Ferrari Sports Car</h3>
         <p>Sports • Performance</p>
         <strong>Price: Check latest price</strong>
-        <button onclick="details('Ferrari Sports Car')">View Details</button>
+        <button onclick="details('Ferrari Sports Car','High-performance sports car')">View Details</button>
       </div>
     </article>
 
@@ -280,12 +389,16 @@ footer span { color: var(--gold); }
   <div class="about">
     <div class="tag">OUR STORY</div>
     <h2>About <span>WheelZen Cars</span></h2>
-    <p>WheelZen Cars is an automotive platform created
-    for people who love cars. Our goal is to bring
-    luxury vehicles, technology, specifications and
-    automotive information together in one place.</p>
-    <p>From Pakistan to the global automotive market,
-    discover the future of driving with us.</p>
+    <p>
+      WheelZen Cars is an automotive platform created
+      for people who love cars. Our goal is to bring
+      luxury vehicles, technology, specifications and
+      automotive information together in one place.
+    </p>
+    <p>
+      From Pakistan to the global automotive market,
+      discover the future of driving with us.
+    </p>
   </div>
 </section>
 
@@ -293,19 +406,35 @@ footer span { color: var(--gold); }
   <div class="tag">GET IN TOUCH</div>
   <h2>Welcome to <span>WheelZen</span></h2>
   <p>Have a question or suggestion? Contact us.</p>
-  <a class="btn" href="mailto:YOUR_EMAIL@example.com">CONTACT US</a>
+  <a class="btn" href="mailto:YOUR_EMAIL@example.com">
+    CONTACT US
+  </a>
 </section>
+
 </main>
 
+<!-- Car Details Popup -->
+<div class="modal" id="detailsModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeDetails()">&times;</button>
+    <div class="tag">WHEELZEN CARS</div>
+    <h2 id="modalTitle">Car Details</h2>
+    <p id="modalDescription"></p>
+    <p>Detailed specifications coming soon.</p>
+    <button class="btn" onclick="closeDetails()">CLOSE</button>
+  </div>
+</div>
+
 <footer>
-  © 2026 <span>WheelZen Cars</span> | Drive the Future.
-  All rights reserved.
+  © 2026 <span>WheelZen Cars</span> |
+  Drive the Future. All rights reserved.
 </footer>
 
 <script>
 const buttons = document.querySelectorAll(".filters button");
 const cards = document.querySelectorAll(".car-card");
 const search = document.getElementById("search");
+
 let selected = "All";
 
 function updateCars() {
@@ -313,7 +442,9 @@ function updateCars() {
 
   cards.forEach(card => {
     const matchesCategory =
-      selected === "All" || card.dataset.category === selected;
+      selected === "All" ||
+      card.dataset.category === selected;
+
     const matchesSearch =
       card.innerText.toLowerCase().includes(term);
 
@@ -326,6 +457,7 @@ buttons.forEach(button => {
   button.addEventListener("click", () => {
     buttons.forEach(b => b.classList.remove("active"));
     button.classList.add("active");
+
     selected = button.dataset.filter;
     updateCars();
   });
@@ -333,10 +465,28 @@ buttons.forEach(button => {
 
 search.addEventListener("input", updateCars);
 
-function details(car) {
-  alert("Welcome to WheelZen Cars!\\n\\n" +
-        car + "\\n\\nDetailed specifications coming soon.");
+function details(car, description) {
+  document.getElementById("modalTitle").textContent = car;
+  document.getElementById("modalDescription").textContent = description;
+
+  document.getElementById("detailsModal").classList.add("show");
 }
+
+function closeDetails() {
+  document.getElementById("detailsModal").classList.remove("show");
+}
+
+document.getElementById("detailsModal").addEventListener("click", function(event) {
+  if (event.target === this) {
+    closeDetails();
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeDetails();
+  }
+});
 </script>
 
 </body>
